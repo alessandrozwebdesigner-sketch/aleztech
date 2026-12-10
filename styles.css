@@ -1847,3 +1847,10 @@ html.az-enter body { animation: az-enter 260ms cubic-bezier(.22, 1, .36, 1) both
    si mostra gia' spostata), e il titolo della hero non rifa' l'entrata */
 html.az-return:not(.az-at) main { visibility: hidden; }
 html.az-return .hero-title .hw { animation: none; }
+
+/* titoli dei servizi in "Oltre il sito": link alla pagina dedicata */
+.service-title-link { color: inherit; text-decoration: none; }
+.service-title-link:hover { color: var(--ciano); }
+.service-title-link:focus-visible { outline: 2px solid var(--ciano); outline-offset: 3px; border-radius: 4px; }
+.hero-h1 .hero-hook { text-wrap: balance; }
+.service .service-link + .service-link { margin-top: 0; }
