@@ -16,8 +16,7 @@
     gc.async = true;
     gc.src = 'https://gc.zgo.at/count.js';
     gc.dataset.goatcounter = `https://${GC}.goatcounter.com/count`;
-    // a pagina caricata: il contatore non ruba banda al primo disegno
-    addEventListener('load', () => document.head.appendChild(gc), { once: true });
+    document.head.appendChild(gc);
     document.addEventListener('click', (e) => {
       const a = e.target.closest('a[href*="wa.me"]');
       if (!a || !window.goatcounter || !window.goatcounter.count) return;
