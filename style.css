@@ -1,8 +1,8 @@
 /* Alez Tech — home definitiva in anteprima (fusione P2 + P3). Solo colori della palette del brief. */
 
 /* Font di ripiego con metriche allineate ai font web: il cambio di font non sposta il layout */
-@font-face{font-family:"PJS Fallback";src:local("Arial");font-weight:100 900;size-adjust:101.8%;ascent-override:102.2%;descent-override:21.6%;line-gap-override:0%}
-@font-face{font-family:"IS Fallback";src:local("Arial");font-weight:100 900;size-adjust:102.1%;ascent-override:95%;descent-override:24.5%;line-gap-override:0%}
+@font-face{font-family:"AR Fallback";src:local("Arial");font-weight:100 900;size-adjust:104%}
+@font-face{font-family:"AH Fallback";src:local("Arial");font-weight:100 900;size-adjust:100.5%}
 
 :root{
   --notte:#0B0F19; --notte-2:#111827; --sup:#1E293B;
@@ -12,8 +12,8 @@
   --line:rgba(255,255,255,.08); --line-2:rgba(148,163,184,.18);
   --line-l:rgba(11,15,25,.1);
   --r:24px;
-  --f-d:"Plus Jakarta Sans","PJS Fallback",system-ui,sans-serif;
-  --f-t:"Instrument Sans","IS Fallback",system-ui,sans-serif;
+  --f-d:"Archivo","AR Fallback",system-ui,sans-serif;
+  --f-t:"Atkinson Hyperlegible Next","AH Fallback",system-ui,sans-serif;
   --ease:cubic-bezier(.2,0,0,1);
   --pad:20px;
   --head:68px; /* altezza dell'header a pillola (10 + 58) */
@@ -46,7 +46,7 @@ main:focus{outline:none}
 @media (min-width:900px){.sec{padding:90px 0}}
 @media (min-width:1200px){.sec{padding:120px 0}}
 .i{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.pt{margin-left:-.09em}
+.pt{margin-left:0}
 
 .skip{position:fixed;left:12px;top:12px;z-index:100;padding:12px 18px;border-radius:999px;background:var(--ciano);color:var(--notte);font-weight:700;text-decoration:none;transform:translateY(-160%);transition:transform .2s var(--ease)}
 .skip:focus{transform:none}
@@ -639,7 +639,7 @@ main:focus{outline:none}
 @media (min-width:1200px){.voices{padding:24px 0 96px}}
 .voices__h{margin-bottom:18px;font:600 13px/1.4 var(--f-t);letter-spacing:.08em;text-transform:uppercase;color:var(--ciano)}
 .voices__list{display:grid;gap:12px}
-@media (min-width:760px){.voices__list{grid-template-columns:1fr 1fr}}
+@media (min-width:760px){.voices__list{grid-template-columns:1fr 1fr}.voice:nth-child(3):last-child{grid-column:1/-1}}
 .voice{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:22px;border-radius:var(--r);background:var(--notte-2);box-shadow:inset 0 0 0 1px var(--line)}
 @media (min-width:600px){.voice{padding:22px}}
 @media (min-width:900px){.voice{padding:27px}}
@@ -807,3 +807,7 @@ main:focus{outline:none}
 /* margine laterale sulla sezione colorata: il testo non tocca mai il bordo dello sfondo */
 .latte,.pricing,.about{padding-left:var(--pad);padding-right:var(--pad)}
 .latte .wrap,.pricing > .wrap,.about > .wrap{max-width:1200px;padding-left:0;padding-right:0}
+
+/* titoli in Archivo largo (font del brand dal 17/12/2026) */
+h1,h2,h3,.h2,.h3,.hero__title,.stat__big,.about__big,.band__h,.promise__h,.wk__t,.plan__name,.doc h1,.doc h2{font-stretch:118%}
+@media (min-width:1100px){.voices__list{grid-template-columns:repeat(3,1fr)}.voice:nth-child(3):last-child{grid-column:auto}}
