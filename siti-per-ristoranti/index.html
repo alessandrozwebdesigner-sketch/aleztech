@@ -1,123 +1,19 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="color-scheme" content="dark">
-<style>/* sfondo scuro dal primo byte: tra una pagina e l'altra il browser non dipinge mai il bianco */:root{color-scheme:dark}html,body{background:#0B0F19}</style>
-<script id="nav">(function (HOME) {
-var d = document;
-var html = d.documentElement;
-var get = function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
-var put = function (k, v) {
-try { if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) {  }
-};
-var read = function () { try { return JSON.parse(get('az-home')); } catch (e) { return null; } };
-var to = function (y) { try { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, y); } };
-var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
-var type = nav ? nav.type : 'navigate';
-var VT = 'CSSViewTransitionRule' in window;
-var from = Number(get('az-nav')) || 0;
-put('az-nav', null);
-if (from && Date.now() - from < 10000) {
-var enter = function () {
-html.classList.add('az-enter');
-setTimeout(function () { html.classList.remove('az-enter'); }, 400);
-};
-if (!VT) enter();
-else if ('onpagereveal' in window) window.addEventListener('pagereveal', function (e) { if (!e.viewTransition) enter(); }, { once: true });
-}
-window.addEventListener('pageshow', function (e) { if (e.persisted) html.classList.remove('az-leave'); });
-var blocks = function () { return d.querySelectorAll('main > *, .work, .site-footer'); };
-var boxOf = function (el) {
-var p = el.parentNode;
-return p && p.classList && p.classList.contains('pin-spacer') ? p : el;
-};
-if (HOME) {
-var savedHomeScrollY = 0;
-var save = function () {
-savedHomeScrollY = window.scrollY || html.scrollTop;
-var list = blocks();
-var at = -1;
-var off = 0;
-for (var i = 0; i < list.length; i++) {
-var top = boxOf(list[i]).getBoundingClientRect().top;
-if (top <= 0.5) { at = i; off = -top; }
-}
-var sec = at < 0 ? null : list[at].closest('main > section');
-put('az-home', JSON.stringify({ y: savedHomeScrollY, i: at, o: Math.round(off), s: sec ? sec.id : '' }));
-};
-window.addEventListener('pagehide', save);
-var back = get('az-return') === '1';
-put('az-return', null);
-var pos = read();
-if (pos && (back || type === 'back_forward')) {
-html.classList.add('az-return');
-window.azHomeY = function () {
-var el = pos.i >= 0 ? blocks()[pos.i] : null;
-if (!el) return pos.y;
-return Math.max(0, Math.round(boxOf(el).getBoundingClientRect().top + (window.scrollY || html.scrollTop) + pos.o));
-};
-window.azBack = function () {
-var shots = d.querySelectorAll('.screen img.page');
-for (var k = 0; k < shots.length; k++) shots[k].loading = 'eager';
-try { to(window.azHomeY()); } finally { html.classList.add('az-at'); }
-};
-d.addEventListener('DOMContentLoaded', function () { html.classList.add('az-at'); });
-}
-} else {
-var top0 = function () {
-if (location.hash) return;
-to(0);
-html.scrollTop = 0;
-if (d.body) d.body.scrollTop = 0;
-};
-top0();
-d.addEventListener('DOMContentLoaded', top0);
-window.addEventListener('pageshow', function (e) { if (!e.persisted) top0(); });
-}
-d.addEventListener('click', function (e) {
-if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-var a = e.target.closest ? e.target.closest('a[href]') : null;
-if (!a || a.hasAttribute('download') || a.hasAttribute('data-toast') || (a.target && a.target !== '_self')) return;
-var url;
-try { url = new URL(a.href, location.href); } catch (er) { return; }
-if (url.origin !== location.origin || url.protocol !== location.protocol) return;
-if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
-var dest = url.href;
-var again = false;
-var logo = HOME ? null : d.querySelector('.logo');
-if (logo) {
-var home = new URL(logo.href, location.href);
-var p = read();
-if (p && url.pathname === home.pathname && (!url.hash || (url.hash === '#lavori' && p.s === 'lavori'))) {
-again = true;
-put('az-return', '1');
-url.hash = '';
-dest = url.href;
-}
-}
-put('az-nav', String(Date.now()));
-if (HOME) save();
-if (VT) {
-if (again) { e.preventDefault(); location.href = dest; }
-return;
-}
-e.preventDefault();
-html.classList.add('az-leave');
-setTimeout(function () { location.href = dest; }, 160);
-});
-})(false);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Siti per ristoranti e locali | Alez Tech</title>
-<meta name="description" content="Siti per ristoranti, osterie e pizzerie: menu leggibile dal telefono, orari, mappa e prenotazioni su WhatsApp. Da 200 €. Alez Tech, Vibo Valentia.">
-<link rel="canonical" href="https://aleztech.it/siti-per-ristoranti/">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B0F19">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"><!-- anteprima: da togliere quando va online -->
+<title>Siti per ristoranti e locali | Alez Tech</title>
+<meta name="description" content="Siti per ristoranti, osterie e pizzerie: menu leggibile dal telefono, orari, mappa e prenotazioni su WhatsApp. Preventivo gratis. Alez Tech, Vibo Valentia.">
+<link rel="canonical" href="https://aleztech.it/siti-per-ristoranti/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="Alez Tech">
 <meta property="og:title" content="Siti per ristoranti e locali | Alez Tech">
-<meta property="og:description" content="Siti per ristoranti, osterie e pizzerie: menu leggibile dal telefono, orari, mappa e prenotazioni su WhatsApp. Da 200 €. Alez Tech, Vibo Valentia.">
+<meta property="og:description" content="Siti per ristoranti, osterie e pizzerie: menu leggibile dal telefono, orari, mappa e prenotazioni su WhatsApp. Preventivo gratis. Alez Tech, Vibo Valentia.">
 <meta property="og:url" content="https://aleztech.it/siti-per-ristoranti/">
 <meta property="og:image" content="https://aleztech.it/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -125,24 +21,78 @@ setTimeout(function () { location.href = dest; }, 160);
 <meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Siti per ristoranti e locali | Alez Tech">
-<meta name="twitter:description" content="Siti per ristoranti, osterie e pizzerie: menu leggibile dal telefono, orari, mappa e prenotazioni su WhatsApp. Da 200 €. Alez Tech, Vibo Valentia.">
+<meta name="twitter:description" content="Siti per ristoranti, osterie e pizzerie: menu leggibile dal telefono, orari, mappa e prenotazioni su WhatsApp. Preventivo gratis. Alez Tech, Vibo Valentia.">
 <meta name="twitter:image" content="https://aleztech.it/og.jpg">
 <meta name="twitter:image:alt" content="Alez Tech, Vibo Valentia: siti che portano clienti">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Siti per ristoranti","url":"https://aleztech.it/siti-per-ristoranti/","description":"Siti per ristoranti, osterie e pizzerie: menu leggibile dal telefono, orari, mappa e prenotazioni su WhatsApp. Preventivo gratis. Alez Tech, Vibo Valentia.","provider":{"@type":"ProfessionalService","@id":"https://aleztech.it/#attivita","name":"Alez Tech","url":"https://aleztech.it/","telephone":"+393518383865","address":{"@type":"PostalAddress","addressLocality":"Vibo Valentia","addressRegion":"VV","addressCountry":"IT"},"email":"info@aleztech.it"},"areaServed":[{"@type":"City","name":"Vibo Valentia"},{"@type":"AdministrativeArea","name":"Provincia di Vibo Valentia"},{"@type":"AdministrativeArea","name":"Calabria"},{"@type":"Country","name":"Italia"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aleztech.it/"},{"@type":"ListItem","position":2,"name":"Siti per ristoranti","item":"https://aleztech.it/siti-per-ristoranti/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Posso cambiare il menu da solo?","acceptedAnswer":{"@type":"Answer","text":"Il menu è scritto come testo nella pagina. Quando cambia, mi scrivi su WhatsApp e lo aggiorno io."}},{"@type":"Question","name":"Dominio e hosting sono compresi?","acceptedAnswer":{"@type":"Answer","text":"No, sono a parte. Il costo dipende dal progetto e te lo dico prima di iniziare, così sai già quanto spendi ogni anno."}},{"@type":"Question","name":"Come lavoriamo insieme se siamo in città o Paesi diversi?","acceptedAnswer":{"@type":"Answer","text":"Come se fossi nella via accanto. Ti mando un link di prova e guardi il sito dal tuo telefono mentre prende forma, quando ti fa comodo. Le modifiche le decidiamo su WhatsApp o in una videochiamata breve, e le vedi online appena sono pronte. Se la tua attività è a Vibo Valentia o in Calabria, vengo volentieri anche in sede."}}]}]}</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500..800&family=Instrument+Sans:wght@400..700&display=swap">
-<link rel="stylesheet" href="../styles.css?v=46">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Siti per ristoranti","url":"https://aleztech.it/siti-per-ristoranti/","description":"Siti per ristoranti, osterie e pizzerie: menu leggibile dal telefono, orari, mappa e prenotazioni su WhatsApp. Da 200 €. Alez Tech, Vibo Valentia.","provider":{"@type":"ProfessionalService","@id":"https://aleztech.it/#attivita","name":"Alez Tech","url":"https://aleztech.it/","telephone":"+393518383865","address":{"@type":"PostalAddress","addressLocality":"Vibo Valentia","addressRegion":"VV","addressCountry":"IT"},"email":"info@aleztech.it"},"areaServed":[{"@type":"City","name":"Vibo Valentia"},{"@type":"AdministrativeArea","name":"Provincia di Vibo Valentia"},{"@type":"AdministrativeArea","name":"Calabria"},{"@type":"Country","name":"Italia"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aleztech.it/"},{"@type":"ListItem","position":2,"name":"Siti per ristoranti","item":"https://aleztech.it/siti-per-ristoranti/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Posso cambiare il menu da solo?","acceptedAnswer":{"@type":"Answer","text":"Il menu è scritto come testo nella pagina. Quando cambia, mi scrivi su WhatsApp e lo aggiorno io."}},{"@type":"Question","name":"Dominio e hosting sono compresi?","acceptedAnswer":{"@type":"Answer","text":"No, sono a parte. Il costo dipende dal progetto e te lo dico prima di iniziare, così sai già quanto spendi ogni anno."}},{"@type":"Question","name":"Come lavoriamo insieme se siamo in città o Paesi diversi?","acceptedAnswer":{"@type":"Answer","text":"Come se fossi nella via accanto. Ti mando un link di prova e guardi il sito dal tuo telefono mentre prende forma, quando ti fa comodo. Le modifiche le decidiamo su WhatsApp o in una videochiamata breve, e le vedi online appena sono pronte. Se la tua attività è a Vibo Valentia o in Calabria, vengo volentieri anche in sede."}}]}]}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500..800&amp;family=Instrument+Sans:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="../style.css?v=20261217">
+<script>document.documentElement.classList.add('js')</script>
+<script src="../main.js?v=20261217" defer></script>
 </head>
-<body>
-<a class="skip" href="#contenuto">Vai al contenuto</a>
-<header class="site-header site-header--simple is-scrolled">
-  <a class="logo" href="../"><span aria-hidden="true"><span class="logo-br">&lt;</span><span class="logo-az">AZ</span><span class="logo-br">&gt;</span></span><span class="logo-name">Alez Tech</span></a>
-  <a class="btn btn--small btn--primary header-cta" href="https://wa.me/393518383865?text=Ciao%20Alessandro%2C%20ti%20scrivo%20dal%20sito%20Alez%20Tech.%20Ho%20una%20domanda%20su%20un%20sito%20per%20il%20mio%20locale%3A%20" target="_blank" rel="noopener">Scrivimi</a>
+<body class="page-doc">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092a10 10 0 1 0-4.777-4.719"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8A4 4 0 0 1 16 11.37m1.5-4.87h.01"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M8 2v4m8-4v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18m-12 6l2 2l4-4"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3m5 0v.01M12 7v3a2 2 0 0 1-2 2H7m-4 0h.01M12 3h.01M12 16v.01M16 12h1m4 0v.01M12 21v-1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7l7 7l-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-checks" viewBox="0 0 24 24"><path d="M18 6L7 17l-5-5m20-2l-7.5 7.5L13 16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21l-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04zM20.7 3.3L9.34 14.66"/></symbol>
+  <symbol id="i-walogo" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092a10 10 0 1 0-4.777-4.719M8 12h.01M12 12h.01M16 12h.01"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect width="12" height="20" x="6" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17L17 7"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-swipe" viewBox="0 0 24 24"><path d="M8 3L4 7l4 4M4 7h16m-4 14l4-4l-4-4m4 4H4"/></symbol>
+</svg>
+<a class="skip" href="#main">Vai al contenuto</a>
+
+<header class="nav" id="top">
+  <a class="nav__logo" href="../" aria-label="Alez Tech, home">
+    <span class="logo-crop"><img class="logo-d" src="../assets/alez-tech-logo-orizzontale-sfondi-scuri.png" width="1022" height="360" alt=""><img class="logo-l" src="../assets/alez-tech-logo-orizzontale-sfondi-chiari.png" width="1022" height="360" alt="" fetchpriority="low"></span>
+  </a>
+  <nav class="nav__links" aria-label="Principale">
+    <a href="../#lavori">Lavori</a>
+    <a href="../#come-lavoro">Metodo</a>
+    <a href="../#prezzi">Quanto costa</a>
+    <a href="../#contatti">Contatti</a>
+  </nav>
+  <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu">
+    <svg class="i i--open" aria-hidden="true"><use href="#i-menu"/></svg><svg class="i i--close" aria-hidden="true"><use href="#i-x"/></svg><span class="nav__menu-t">Menu</span>
+  </button>
+  <a class="btn btn--wa btn--glow btn--sm nav__cta" href="https://wa.me/393518383865?text=Ciao%20Alessandro%2C%20ti%20scrivo%20dal%20sito%20Alez%20Tech.%20Ti%20racconto%20la%20mia%20attivit%C3%A0%3A%20" target="_blank" rel="noopener">
+    <span class="btn__wa"><svg class="i" aria-hidden="true"><use href="#i-walogo"/></svg></span>Scrivimi
+  </a>
+  <div class="menu" id="menu">
+    <nav aria-label="Menu">
+      <ul role="list">
+        <li><a href="../#lavori">Lavori</a></li>
+        <li><a href="../#come-lavoro">Metodo</a></li>
+        <li><a href="../#prezzi">Quanto costa</a></li>
+        <li><a href="../#chi-sono">Chi sono</a></li>
+        <li><a href="../#domande">Domande</a></li>
+        <li><a href="../#contatti">Contatti</a></li>
+      </ul>
+    </nav>
+  </div>
 </header>
-<main class="doc" id="contenuto">
+
+<main id="main" class="doc" tabindex="-1">
   <nav class="doc-crumbs" aria-label="Percorso"><a href="../">Home</a><span aria-hidden="true">/</span><span aria-current="page">Siti per ristoranti</span></nav>
   <h1>Siti per ristoranti e locali</h1>
   <p class="doc-lead">Chi cerca dove mangiare apre il sito dal telefono e cerca subito il menu e il modo per prenotare. Se deve scaricare un PDF o cercare il numero, rischi che passi al locale successivo.</p>
@@ -159,8 +109,8 @@ setTimeout(function () { location.href = dest; }, 160);
     </section>
     <section>
       <h2>Quale pacchetto scegliere</h2>
-      <p>Per la maggior parte dei locali va bene il <a href="../sito-vetrina/">sito vetrina</a>: 400 € con la promo lancio (poi 750 €), pronto entro 15 giorni, con home, menu, galleria e contatti.</p>
-      <p>Se ti serve una pagina per una serata, un menu stagionale o una nuova apertura, basta una <a href="../landing-page/">landing page</a>: 200 € con la promo lancio (poi 400 €), pronta entro 5 giorni.</p>
+      <p>Per la maggior parte dei locali va bene il <a href="../sito-vetrina/">sito vetrina</a>, online in circa una settimana, con home, menu, galleria e contatti.</p>
+      <p>Se ti serve una pagina per una serata, un menu stagionale o una nuova apertura, basta una <a href="../landing-page/">landing page</a>, pronta in pochi giorni.</p>
     </section>
     <section>
       <h2>Il sito e la scheda Google</h2>
@@ -168,29 +118,29 @@ setTimeout(function () { location.href = dest; }, 160);
     </section>
     <section>
       <h2>Un esempio</h2>
-      <p>Dodici Braccia è una demo di sito vetrina per un'osteria di mare: menu del giorno con i prezzi, foto e prenotazione. Il nome e il locale sono inventati. <a href="../lavori/dodici-braccia/?v=41">Guarda la versione interattiva</a>.</p>
+      <p>Dodici Braccia è una demo di sito vetrina per un'osteria di mare: menu del giorno con i prezzi, foto e prenotazione. Il nome e il locale sono inventati. <a href="../lavori/dodici-braccia/">Guarda la versione interattiva</a>.</p>
     </section>
     <section>
       <h2>Domande</h2>
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary>Posso cambiare il menu da solo?</summary>
+      <div class="faq faq__list">
+        <details>
+          <summary>Posso cambiare il menu da solo?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
           <p>Il menu è scritto come testo nella pagina. Quando cambia, mi scrivi su WhatsApp e lo aggiorno io.</p>
         </details>
-        <details class="faq-item">
-          <summary>Dominio e hosting sono compresi?</summary>
+        <details>
+          <summary>Dominio e hosting sono compresi?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
           <p>No, sono a parte. Il costo dipende dal progetto e te lo dico prima di iniziare, così sai già quanto spendi ogni anno.</p>
         </details>
-        <details class="faq-item">
-          <summary>Come lavoriamo insieme se siamo in città o Paesi diversi?</summary>
+        <details>
+          <summary>Come lavoriamo insieme se siamo in città o Paesi diversi?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
           <p>Come se fossi nella via accanto. Ti mando un link di prova e guardi il sito dal tuo telefono mentre prende forma, quando ti fa comodo. Le modifiche le decidiamo su WhatsApp o in una videochiamata breve, e le vedi online appena sono pronte. Se la tua attività è a Vibo Valentia o in Calabria, vengo volentieri anche in sede.</p>
         </details>
       </div>
     </section>
     <section class="doc-cta">
       <h2>Raccontami il tuo locale</h2>
-      <p>Scrivimi due righe su WhatsApp. Ti rispondo io, con un'idea e un prezzo.</p>
-      <a class="btn btn--big" href="https://wa.me/393518383865?text=Ciao%20Alessandro%2C%20ti%20scrivo%20dal%20sito%20Alez%20Tech.%20Ho%20un%20locale%20e%20vorrei%20un%20sito%3A%20" target="_blank" rel="noopener">Scrivimi su WhatsApp</a>
+      <p>Scrivimi due righe su WhatsApp. Ti rispondo io, con un'idea e un preventivo gratis.</p>
+      <a class="btn btn--wa" href="https://wa.me/393518383865?text=Ciao%20Alessandro%2C%20ti%20scrivo%20dal%20sito%20Alez%20Tech.%20Ho%20un%20locale%20e%20vorrei%20un%20sito%3A%20" target="_blank" rel="noopener"><span class="btn__wa"><svg class="i" aria-hidden="true"><use href="#i-walogo"/></svg></span>Scrivimi su WhatsApp<span class="sr"> (si apre in una nuova scheda)</span></a>
     </section>
     <nav class="doc-more" aria-label="Altre pagine">
       <a href="../landing-page/">Landing page</a>
@@ -199,11 +149,39 @@ setTimeout(function () { location.href = dest; }, 160);
       <a href="../#lavori">Demo</a>
     </nav>
 </main>
-<footer class="site-footer">
-  <div class="footer-main"><p>© 2026 Alez Tech · Alessandro, Web Designer a Vibo Valentia. WhatsApp <a href="https://wa.me/393518383865?text=Ciao%20Alessandro%2C%20ti%20scrivo%20dal%20sito%20Alez%20Tech." target="_blank" rel="noopener">+39&nbsp;351&nbsp;838&nbsp;3865</a> · Email <a href="mailto:info@aleztech.it">info@aleztech.it</a></p></div>
-  <nav class="footer-nav" aria-label="Servizi"><a href="../landing-page/">Landing page</a><a href="../sito-vetrina/">Sito vetrina</a><a href="../e-commerce/">E-commerce</a><a href="../scheda-google-business/">Scheda Google Business</a><a href="../gestione-social/">Gestione social</a><a href="../automazioni-whatsapp/">WhatsApp e prenotazioni</a><a href="../logo-grafica-menu-qr/">Logo, grafica e menu QR</a><a href="../siti-per-studi-medici/">Siti per studi medici</a></nav>
-  <p class="footer-links"><a href="../privacy.html">Privacy</a><a href="../">Home</a></p>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <span class="logo-crop foot__logo"><img src="../assets/alez-tech-logo-orizzontale-sfondi-scuri.png" width="1022" height="360" alt="Alez Tech" loading="lazy" decoding="async"></span>
+      <nav class="foot__nav" aria-label="Servizi">
+        <ul role="list">
+          <li><a href="../landing-page/">Landing page</a></li>
+          <li><a href="../sito-vetrina/">Sito vetrina</a></li>
+          <li><a href="../e-commerce/">E-commerce</a></li>
+          <li><a href="../scheda-google-business/">Scheda Google e SEO locale</a></li>
+                    <li><a href="../automazioni-whatsapp/">Automazioni WhatsApp</a></li>
+          <li><a href="../logo-grafica-menu-qr/">Logo, grafica e menu QR</a></li>
+          <li><a href="../siti-per-ristoranti/">Siti per ristoranti</a></li>
+          <li><a href="../siti-per-studi-medici/">Siti per studi medici</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot__bar">
+      <p>© 2026 Alez Tech · Web Designer · Alessandro, Vibo Valentia</p>
+      <a class="sign" href="https://aleztech.it" target="_blank" rel="noopener">
+        <span>Sito web creato da Alez Tech</span>
+        <span class="logo-crop"><img src="../assets/alez-tech-logo-orizzontale-sfondi-scuri.png" width="1022" height="360" alt="" loading="lazy" decoding="async"></span>
+      </a>
+    </div>
+  </div>
 </footer>
-<script src="/gc.js?v=1" defer></script>
+
+<div class="mbar">
+  <a class="btn btn--wa btn--glow btn--block" href="https://wa.me/393518383865?text=Ciao%20Alessandro%2C%20ti%20scrivo%20dal%20sito%20Alez%20Tech.%20Ti%20racconto%20la%20mia%20attivit%C3%A0%3A%20" target="_blank" rel="noopener">
+    <span class="btn__wa"><svg class="i" aria-hidden="true"><use href="#i-walogo"/></svg></span><span class="mbar__t">Scrivimi su WhatsApp</span>
+  </a>
+</div>
 </body>
 </html>

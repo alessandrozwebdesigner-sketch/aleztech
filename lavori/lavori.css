@@ -90,7 +90,7 @@
   box-shadow: 0 0 0 1px var(--linea), 0 50px 90px -40px var(--ombra);
 }
 @media (max-width: 640px) { .d-window { width: 100%; border-radius: 0; box-shadow: none; } }
-.d-urlbar { display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 14px; background: #111827; }
+.d-urlbar { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 8px 14px; background: #111827; }
 .d-urlbar .dots { display: flex; gap: 6px; }
 .d-urlbar .dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(148, 163, 184, .35); }
 .d-url {
@@ -129,18 +129,23 @@
 /* :where() tiene queste due regole leggerissime: pulsanti e link con una classe decidono da soli font e colore */
 :where(.demo) a { color: inherit; }
 :where(.demo) button { font: inherit; color: inherit; }
-.d-wrap { width: 100%; max-width: var(--d-max); margin-inline: auto; padding-inline: clamp(18px, 4vw, 40px); }
-.d-sec { padding-block: clamp(56px, 9vw, 96px); }
+.d-wrap { width: 100%; max-width: var(--d-max); margin-inline: auto; padding-inline: 18px; }
+.d-sec, .d-sec + .d-sec { padding-top: 56px; padding-bottom: 56px; }
+@media (min-width: 640px) { .d-wrap { padding-inline: 28px; } .d-sec, .d-sec + .d-sec { padding-top: 72px; padding-bottom: 72px; } }
+@media (min-width: 1000px) { .d-wrap { padding-inline: 40px; } .d-sec, .d-sec + .d-sec { padding-top: 96px; padding-bottom: 96px; } }
 .d-sec + .d-sec { border-top: 1px solid var(--d-line); }
 .d-head { display: grid; gap: 10px; max-width: 42rem; margin-bottom: clamp(24px, 4vw, 40px); }
 .d-kicker { color: var(--d-accent-text, var(--d-accent)); font-size: .85rem; font-weight: 700; letter-spacing: .02em; }
+.d-hero-copy .d-kicker { color: var(--d-muted); font-weight: 500; letter-spacing: 0; }
 .d-h1 { font-family: var(--d-head); font-size: clamp(2.3rem, 6.4vw, 4.4rem); line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
 .d-h2 { font-family: var(--d-head); font-size: clamp(1.8rem, 4.4vw, 2.8rem); line-height: 1.05; letter-spacing: -.015em; text-wrap: balance; }
 .d-lead { color: var(--d-muted); font-size: clamp(1.02rem, 1.6vw, 1.15rem); }
 .d-note { color: var(--d-muted); font-size: .85rem; }
 
 /* barra di navigazione del sito finto */
-.d-nav { display: flex; align-items: center; gap: clamp(14px, 3vw, 32px); padding: 16px clamp(18px, 4vw, 40px); }
+.d-nav { display: flex; align-items: center; gap: clamp(14px, 3vw, 32px); padding: 16px 18px; }
+@media (min-width: 640px) { .d-nav { padding-inline: 28px; } }
+@media (min-width: 1000px) { .d-nav { padding-inline: 40px; } }
 .d-logo { margin-right: auto; font-family: var(--d-head); font-size: 1.3rem; font-weight: 800; line-height: 1; text-decoration: none; }
 .d-nav-link { font-size: .95rem; font-weight: 600; text-decoration: none; opacity: .85; }
 .d-nav-link:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
@@ -307,6 +312,7 @@
   position: relative;
   aspect-ratio: 4 / 3;
   max-width: 100%;
+  padding: 12px;
   overflow: hidden;
   border-radius: var(--d-radius);
   background: var(--d-map-land, #E8E1D4);
@@ -395,7 +401,7 @@
 .d-faro .d-foot p { color: rgba(244, 235, 221, .75); }
 .faro-art { position: relative; aspect-ratio: 5 / 4; overflow: hidden; border-radius: 22px; }
 .faro-sky { position: absolute; inset: 0; background: linear-gradient(#EE8F52 0%, #F5B878 38%, #F9DDB0 58%); }
-.faro-sun { position: absolute; left: 50%; top: 22%; width: 34%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #FFF6DE 0 38%, #FFD685 58%, transparent 70%); animation: sun 9s var(--ease-io) infinite alternate; }
+.faro-sun { position: absolute; left: 50%; top: 22%; width: 34%; aspect-ratio: 1; border-radius: 50%; background: #FFE3A3; box-shadow: 0 0 0 6px rgba(255, 227, 163, .35); animation: sun 9s var(--ease-io) 1 both; }
 @keyframes sun { to { transform: translateY(14%) scale(1.06); } }
 .faro-sea {
   position: absolute;
@@ -403,11 +409,11 @@
   right: 0;
   bottom: 0;
   height: 40%;
-  background: repeating-linear-gradient(180deg, transparent 0 9px, rgba(249, 221, 176, .28) 9px 11px), linear-gradient(#1B5B80, #0E3B5C);
+  background: linear-gradient(#1B5B80, #0E3B5C);
 }
 .faro-rock { position: absolute; right: -2%; bottom: 34%; width: 44%; height: 34%; background: #4A2C25; clip-path: polygon(0 100%, 8% 60%, 22% 48%, 38% 30%, 55% 22%, 70% 28%, 86% 20%, 100% 34%, 100% 100%); }
-.faro-tower { position: absolute; right: 18%; bottom: 57%; width: 6%; height: 26%; background: repeating-linear-gradient(180deg, #F4EBDD 0 12%, #C2412D 12% 24%); clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%); }
-.faro-boat { position: absolute; left: 18%; bottom: 22%; width: 16%; height: 5%; border-radius: 0 0 50% 50%; background: #F4EBDD; animation: boat 6s ease-in-out infinite alternate; }
+.faro-tower { position: absolute; right: 18%; bottom: 57%; width: 6%; height: 26%; background: linear-gradient(180deg, #F4EBDD 0 14%, #C2412D 14% 28%, #F4EBDD 28% 42%, #C2412D 42% 56%, #F4EBDD 56% 70%, #C2412D 70% 84%, #F4EBDD 84%); clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%); }
+.faro-boat { position: absolute; left: 18%; bottom: 22%; width: 16%; height: 5%; border-radius: 0 0 50% 50%; background: #F4EBDD; animation: boat 6s ease-in-out 1 both; }
 .faro-boat::before { content: ""; position: absolute; left: 45%; bottom: 100%; width: 32%; height: 260%; background: #F4EBDD; clip-path: polygon(0 100%, 100% 100%, 0 0); }
 @keyframes boat { to { transform: translate(40%, -12%) rotate(-3deg); } }
 
@@ -438,7 +444,7 @@
 .d-brace .d-summary { box-shadow: inset 0 0 0 1px var(--d-line); }
 .d-cart-btn { position: relative; }
 .d-cart-btn em { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #FFF4EA; color: #D7261E; font-style: normal; font-size: .8rem; }
-.brace-art { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 55%, #5A0F0C, transparent 68%); }
+.brace-art { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(160deg, #4A0C0A, #260807); }
 .jar { position: relative; width: 38%; aspect-ratio: 7 / 8.4; border-radius: 10% 10% 16% 16%; background: linear-gradient(90deg, #8E120D, #D7261E 45%, #A1170F); }
 .jar::before { content: ""; position: absolute; left: -6%; right: -6%; top: -12%; height: 15%; border-radius: 6px; background: #2A1A17; }
 .jar span { position: absolute; left: 10%; right: 10%; top: 38%; padding: 6% 0; border-radius: 4px; background: #F7E9DC; color: #8E120D; font-weight: 800; font-size: .8rem; text-align: center; }
@@ -467,7 +473,7 @@
   --d-soft: #E3F1EE;
   --d-line: rgba(15, 42, 58, .12);
   --d-line-strong: rgba(15, 42, 58, .3);
-  --d-accent: #0E8A71;
+  --d-accent: #0B7A64;
   --d-accent-text: #0B7A64;
   --d-on-accent: #FFFFFF;
   --d-head: var(--f-display);
@@ -477,7 +483,8 @@
   --d-map-park: #CDE8C4;
   --d-foot-bg: #0F2A3A;
 }
-.d-dent .d-logo { color: #0E8A71; }
+.d-dent .d-logo { color: #0B7A64; }
+.d-dent .d-foot .d-logo { color: #6FD8C0; }
 .d-dent .d-h1, .d-dent .d-h2 { font-weight: 800; }
 .d-dent .d-foot { color: #F6FAF9; }
 .d-dent .d-foot p { color: rgba(246, 250, 249, .72); }
@@ -485,7 +492,7 @@
 .dent-month { font-weight: 800; }
 .dent-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
 .dent-days i { aspect-ratio: 1; border-radius: 8px; background: #E3F1EE; }
-.dent-days i.on { background: #0E8A71; animation: pick 3s var(--ease-io) infinite; }
+.dent-days i.on { background: #0B7A64; animation: pick 3s var(--ease-io) infinite; }
 @keyframes pick { 50% { transform: scale(1.18); border-radius: 50%; } }
 .dent-slots { display: flex; flex-wrap: wrap; gap: 6px; }
 .dent-slots span { padding: 6px 12px; border-radius: 999px; background: #E3F1EE; font-size: .85rem; font-weight: 600; }
@@ -502,7 +509,7 @@
 .d-kite {
   --d-bg: #1238FF;
   --d-ink: #FFF7D6;
-  --d-muted: #C9D2FF;
+  --d-muted: #E6EBFF;
   --d-card: #0B1E8F;
   --d-soft: #2A4CFF;
   --d-line: rgba(255, 247, 214, .18);
@@ -522,12 +529,13 @@
 .d-kite .d-logo { font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
 .d-kite .d-h1 { color: #FFE14D; font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; line-height: .92; }
 .d-kite .d-h2 { font-weight: 800; }
-.d-kite .d-sec:nth-of-type(even) { background: #0F2EE0; }
+.d-kite .d-sec:nth-of-type(even) { position: relative; isolation: isolate; }
+.d-kite .d-sec:nth-of-type(even)::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #0F2EE0; }
 .kite-art { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 26px; background: linear-gradient(#5FA8FF, #1238FF 70%); }
 .kite { position: absolute; right: 16%; top: 14%; width: 54%; height: 22%; border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: linear-gradient(90deg, #FF4D6D, #FFE14D); transform: rotate(-12deg); animation: kite 4s var(--ease-io) infinite alternate; }
 .kite::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 220%; background: rgba(255, 247, 214, .7); transform: rotate(18deg); transform-origin: top; }
 @keyframes kite { to { transform: rotate(4deg) translate(-8%, 10%); } }
-.kite-rider { position: absolute; left: 30%; bottom: 25%; width: 16%; height: 4%; border-radius: 999px; background: #FFF7D6; animation: rider 4s var(--ease-io) infinite alternate; }
+.kite-rider { position: absolute; left: 30%; bottom: 25%; width: 16%; height: 4%; border-radius: 999px; background: #FFF7D6; animation: rider 4s var(--ease-io) 1 both; }
 @keyframes rider { to { transform: translate(30%, -20%) rotate(-6deg); } }
 .kite-waves {
   position: absolute;
@@ -552,3 +560,19 @@
 html, body { scroll-behavior: auto !important; }
 .d-after { margin-top: 18px; }
 .d-count { margin: -10px 0 16px; }
+
+/* niente movimento decorativo per chi lo ha spento */
+@media (prefers-reduced-motion: reduce) {
+  .faro-sun, .faro-boat, .kite, .kite-rider, .brace-art .jar, .dent-days i.on, .d-pin i::after, .tour-ic { animation: none !important; }
+}
+
+/* ---------- Passaggio tra le pagine (View Transitions tra documenti) ----------
+   Solo CSS, nessun JS: il browser fotografa la pagina che esce e anima con opacity e transform,
+   sul compositore, quindi lo scroll e il caricamento non si appesantiscono.
+   Chrome, Edge e Safari 18.2+; Firefox cambia pagina normalmente, senza effetto. */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+::view-transition-old(root){animation:vt-out .22s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-in .42s cubic-bezier(.22,1,.36,1) .06s both}
+@keyframes vt-out{to{opacity:0;transform:translateY(-10px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(14px)}}
