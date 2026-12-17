@@ -99,6 +99,10 @@
     now.textContent = String(Math.min(n, Math.round(p * (n - 1)) + 1)).padStart(2, '0');
     fill.style.transform = `scaleX(${1 / n + p * (1 - 1 / n)})`;
   };
+  // immagini dei lavori: si caricano tutte appena la pagina è pronta, senza aspettare che la sezione arrivi (prima comparivano vuote)
+  addEventListener('load', () => (window.requestIdleCallback || setTimeout)(() => {
+    $$('.work__track img').forEach((img) => { img.loading = 'eager'; });
+  }));
   if (vp) {
     vp.addEventListener('scroll', () => {
       const max = vp.scrollWidth - vp.clientWidth;
@@ -410,8 +414,8 @@
       onEnter: () => $$('img', track).forEach((img) => { img.loading = 'eager'; if (img.decode) img.decode().catch(() => {}); })
     });
     const dist = () => Math.max(0, track.scrollWidth - document.documentElement.clientWidth);
-    // altezza del contenitore = schermo + corsa orizzontale; ricalcolata prima di ogni refresh
-    const setSpan = () => box.style.setProperty('--hd', Math.max(1, Math.min(dist(), window.innerHeight * 2)) + 'px');
+    // altezza del contenitore = schermo + 1,3 volte la corsa orizzontale: le card scorrono più piano della rotella (prima, con il tetto a 2 schermi, saltavano i primi lavori)
+    const setSpan = () => box.style.setProperty('--hd', Math.max(1, Math.round(dist() * 1.3)) + 'px');
     setSpan();
     ST.addEventListener('refreshInit', setSpan);
     setProgress(0);

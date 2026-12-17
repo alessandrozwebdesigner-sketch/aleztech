@@ -409,7 +409,7 @@ main:focus{outline:none}
 .work__vp::-webkit-scrollbar{display:none}
 .work__vp:focus-visible{outline-offset:-3px}
 .work__track{display:flex;gap:14px;width:max-content;padding:6px var(--pad) 28px}
-.wk{width:min(84vw,360px);scroll-snap-align:start;display:flex}
+.wk{width:min(84vw,360px);scroll-snap-align:start;scroll-snap-stop:always;display:flex}
 .wk__card{position:relative;flex:1;display:flex;flex-direction:column;padding:10px;border-radius:26px;background:var(--notte-2);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .3s var(--ease)}
 .wk__media{position:relative}
 .wk__browser{position:relative;display:flex;flex-direction:column;aspect-ratio:16 / 10.6;overflow:hidden;border-radius:16px;background:var(--sup)}
