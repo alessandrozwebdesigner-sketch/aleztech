@@ -1,6 +1,8 @@
 /* Alez Tech — home definitiva in anteprima (fusione P2 + P3). Solo colori della palette del brief. */
 
 /* Font di ripiego con metriche allineate ai font web: il cambio di font non sposta il layout */
+@font-face{font-family:"Archivo";src:url("assets/archivo-latin.woff2") format("woff2");font-weight:500 800;font-stretch:100% 118%;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("assets/atkinson-next-latin.woff2") format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"AR Fallback";src:local("Arial");font-weight:100 900;size-adjust:104%}
 @font-face{font-family:"AH Fallback";src:local("Arial");font-weight:100 900;size-adjust:100.5%}
 
