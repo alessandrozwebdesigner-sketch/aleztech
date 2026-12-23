@@ -270,8 +270,8 @@
     const bar = ui.querySelector('.tour-bar i');
     const SPEED = 115; // px al secondo
     const LABELS = {
-      waiting: ['Tour automatico in corso · Tocca la pagina per interagire', 'Ferma'],
-      running: ['Tour automatico in corso · Tocca la pagina per interagire', 'Ferma'],
+      waiting: ['La pagina scorre da sola. Toccala per fermarla e provarla.', 'Ferma'],
+      running: ['La pagina scorre da sola. Toccala per fermarla e provarla.', 'Ferma'],
       paused: ['Tour in pausa: ora scorri e prova la demo', 'Riprendi il tour'],
       done: ['Tour finito: prova i pulsanti della demo', 'Rivedi il tour'],
     };

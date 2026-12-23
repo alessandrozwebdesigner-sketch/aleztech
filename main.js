@@ -30,6 +30,7 @@
   const menuBtn = $('.nav__menu');
   const setMenu = (open, focusBtn) => {
     nav.classList.toggle('is-open', open);
+    document.documentElement.classList.toggle('menu-open', open); // su telefono la pagina sotto non scorre (regola in style.css)
     menuBtn.setAttribute('aria-expanded', String(open));
     if (!open && focusBtn) menuBtn.focus();
   };
@@ -42,6 +43,8 @@
     document.addEventListener('click', (e) => {
       if (nav.classList.contains('is-open') && !nav.contains(e.target)) setMenu(false);
     });
+    // rotella fuori dal menu (finestra stretta su computer, dove scorre Lenis): il menu si chiude
+    addEventListener('wheel', (e) => { if (nav.classList.contains('is-open') && !nav.contains(e.target)) setMenu(false); }, { passive: true });
     // con Tab si esce dall'ultimo link: il menu si chiude, non resta aperto sopra la pagina
     nav.addEventListener('focusout', (e) => {
       if (nav.classList.contains('is-open') && e.relatedTarget && !nav.contains(e.relatedTarget)) setMenu(false);
