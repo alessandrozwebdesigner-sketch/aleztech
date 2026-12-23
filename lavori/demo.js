@@ -261,6 +261,8 @@
       const pieces = Number(box.dataset.pieces);
       result.querySelector('[data-cart-summary]').textContent = `${pieces === 1 ? '1 prodotto' : `${pieces} prodotti`}, totale ${box.dataset.total}.`;
       result.hidden = false;
+      // chi usa un lettore di schermo sente la conferma: e' lo stesso testo che compare sotto il pulsante
+      status.textContent = result.textContent.replace(/\s+/g, ' ').trim();
     });
     render();
   })();

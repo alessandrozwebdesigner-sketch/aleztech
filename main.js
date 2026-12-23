@@ -51,6 +51,18 @@
     });
   }
 
+  /* ---------- Racconto su telefono: la striscia che scorre di lato si raggiunge anche da tastiera ----------
+     Solo quando scorre davvero: su computer non è una striscia e non deve prendere il fuoco */
+  const strip = $('.story__chapters');
+  if (strip) {
+    const fitStrip = () => {
+      const scrolls = strip.scrollWidth > strip.clientWidth + 1;
+      [['tabindex', '0'], ['role', 'group'], ['aria-labelledby', 'story-title']].forEach(([k, v]) => (scrolls ? strip.setAttribute(k, v) : strip.removeAttribute(k)));
+    };
+    fitStrip();
+    window.addEventListener('resize', fitStrip, { passive: true });
+  }
+
   /* ---------- Header e barra WhatsApp chiari sopra la banda latte ----------
      Cambio netto quando la metà della barra passa il bordo (prima una sfumatura seguiva il bordo e a metà il logo non si leggeva).
      Posizione della banda letta solo al caricamento, al resize e al refresh di ScrollTrigger:
