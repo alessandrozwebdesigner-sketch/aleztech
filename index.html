@@ -33,12 +33,12 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
 <link rel="preload" as="image" href="assets/m-studio-cuspide.webp" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=20261223d">
+<link rel="stylesheet" href="style.css?v=20261223e">
 <script>document.documentElement.classList.add('js')</script>
-<script src="vendor/gsap.min.js?v=20261223d" defer></script>
-<script src="vendor/ScrollTrigger.min.js?v=20261223d" defer></script>
-<script src="vendor/lenis.min.js?v=20261223d" defer></script>
-<script src="main.js?v=20261223d" defer></script>
+<script src="vendor/gsap.min.js?v=20261223e" defer></script>
+<script src="vendor/ScrollTrigger.min.js?v=20261223e" defer></script>
+<script src="vendor/lenis.min.js?v=20261223e" defer></script>
+<script src="main.js?v=20261223e" defer></script>
 
 <script type="application/ld+json">
 {
@@ -107,10 +107,13 @@
       "@type": "FAQPage",
       "@id": "https://aleztech.it/#domande",
       "mainEntity": [
-        {"@type": "Question", "name": "Quanto costa un sito?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende da cosa ti serve. Mi racconti la tua attività su WhatsApp e ti scrivo un preventivo gratis entro 24 ore, prima di iniziare. Dominio e hosting sono a parte e te li dico subito."}},
+        {"@type": "Question", "name": "Quanto costa un sito?", "acceptedAnswer": {"@type": "Answer", "text": "Una landing page parte da 290 €, un sito vetrina da 490 €, un e-commerce da 790 €. Il totale dipende da cosa aggiungi: te lo scrivo in un preventivo gratis, entro 24 ore, prima di iniziare. Dominio e hosting sono a parte e te li dico subito."}},
         {"@type": "Question", "name": "Quanto tempo serve per avere il sito?", "acceptedAnswer": {"@type": "Answer", "text": "Di solito un sito è online in circa una settimana. Un e-commerce chiede qualche giorno in più: i tempi te li scrivo nel preventivo. Partono da quando ho testi e foto, e se non li hai li prepariamo insieme."}},
-        {"@type": "Question", "name": "E se la bozza non mi piace?", "acceptedAnswer": {"@type": "Answer", "text": "Prima di costruire il sito ti mando la bozza e la guardi dal tuo telefono. Cambiamo insieme quello che non ti convince. Se alla fine non ti piace, non paghi nulla."}},
+        {"@type": "Question", "name": "E se la bozza non mi piace?", "acceptedAnswer": {"@type": "Answer", "text": "Prima di costruire il sito ti mando la bozza e la guardi dal tuo telefono. Cambiamo insieme quello che non ti convince. Se la bozza non ti piace e decidi di fermarti, non paghi nulla."}},
+        {"@type": "Question", "name": "Posso chiedere modifiche?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. Prima della consegna cambiamo tutto quello che serve. Nei 3 giorni dopo la consegna sistemo ancora piccoli ritocchi alla grafica. Poi resto disponibile per la manutenzione: aggiornamenti di sicurezza, orari che cambiano e cose simili."}},
         {"@type": "Question", "name": "Il sito sarà mio?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. Dominio e hosting sono intestati a te e alla consegna ricevi tutti gli accessi."}},
+        {"@type": "Question", "name": "Ho già un sito: puoi rifarlo?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. Guardo quello che hai e ti dico cosa conviene tenere, per esempio testi, foto e dominio. Il resto lo rifaccio."}},
+        {"@type": "Question", "name": "Non sono pratico di computer: è un problema?", "acceptedAnswer": {"@type": "Answer", "text": "No. Mi racconti la tua attività su WhatsApp, anche con un vocale. Il sito lo costruisco io, e alla consegna ti spiego come usarlo con parole semplici."}},
         {"@type": "Question", "name": "Come lavoriamo se siamo in città diverse?", "acceptedAnswer": {"@type": "Answer", "text": "Ti mando un link di prova e guardi il sito dal tuo telefono mentre prende forma. Le modifiche le decidiamo su WhatsApp o in una videochiamata breve. Se la tua attività è a Vibo Valentia o in Calabria, vengo volentieri anche in sede."}}
       ]
     }
@@ -202,7 +205,7 @@
           <span class="for__k" aria-hidden="true">Per</span>
           <span class="for__w" aria-hidden="true"><span class="for__i is-on">il tuo ristorante</span><span class="for__i">il tuo studio</span><span class="for__i">la tua officina</span><span class="for__i">il tuo negozio</span><span class="for__i">il tuo B&amp;B</span><span class="for__i">la tua attività</span></span>
         </p>
-        <p class="lead">Il tuo sito online in circa una settimana. Prima vedi la bozza: <strong>se non ti convince, non paghi.</strong></p>
+        <p class="lead">Di solito il tuo sito è online in circa una settimana. Prima vedi la bozza: <strong>se non ti convince, non paghi.</strong></p>
         <div class="hero__cta">
           <a class="btn btn--wa" href="https://wa.me/393518383865?text=Ciao%20Alessandro%2C%20ti%20scrivo%20dal%20sito%20Alez%20Tech.%20Ti%20racconto%20la%20mia%20attivit%C3%A0%3A%20" target="_blank" rel="noopener">
             <span class="btn__wa"><svg class="i" aria-hidden="true"><use href="#i-walogo"/></svg></span>Scrivimi su WhatsApp
@@ -734,10 +737,14 @@
         <p class="sec-head__aside">Le cose che mi chiedono prima di cominciare.</p>
       </header>
       <div class="faq__list">
-        <details><summary>Quanto costa un sito?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Dipende da cosa ti serve. Mi racconti la tua attività su WhatsApp e ti scrivo un preventivo gratis entro 24 ore, prima di iniziare. Dominio e hosting sono a parte e te li dico subito.</p></details>
+        <!-- le cifre della prima risposta sono anche nei dati strutturati (FAQPage): genera-prezzi.py controlla che coincidano con il listino -->
+        <details><summary>Quanto costa un sito?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Una landing page parte da 290 €, un sito vetrina da 490 €, un e-commerce da 790 €. Il totale dipende da cosa aggiungi: te lo scrivo in un preventivo gratis, entro 24 ore, prima di iniziare. Dominio e hosting sono a parte e te li dico subito.</p></details>
         <details><summary>Quanto tempo serve per avere il sito?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Di solito un sito è online in circa una settimana. Un e-commerce chiede qualche giorno in più: i tempi te li scrivo nel preventivo. Partono da quando ho testi e foto, e se non li hai li prepariamo insieme.</p></details>
-        <details><summary>E se la bozza non mi piace?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Prima di costruire il sito ti mando la bozza e la guardi dal tuo telefono. Cambiamo insieme quello che non ti convince. Se alla fine non ti piace, non paghi nulla.</p></details>
+        <details><summary>E se la bozza non mi piace?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Prima di costruire il sito ti mando la bozza e la guardi dal tuo telefono. Cambiamo insieme quello che non ti convince. Se la bozza non ti piace e decidi di fermarti, non paghi nulla.</p></details>
+        <details><summary>Posso chiedere modifiche?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Sì. Prima della consegna cambiamo tutto quello che serve. Nei 3 giorni dopo la consegna sistemo ancora piccoli ritocchi alla grafica. Poi resto disponibile per la manutenzione: aggiornamenti di sicurezza, orari che cambiano e cose simili.</p></details>
         <details><summary>Il sito sarà mio?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Sì. Dominio e hosting sono intestati a te e alla consegna ricevi tutti gli accessi.</p></details>
+        <details><summary>Ho già un sito: puoi rifarlo?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Sì. Guardo quello che hai e ti dico cosa conviene tenere, per esempio testi, foto e dominio. Il resto lo rifaccio.</p></details>
+        <details><summary>Non sono pratico di computer: è un problema?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. Mi racconti la tua attività su WhatsApp, anche con un vocale. Il sito lo costruisco io, e alla consegna ti spiego come usarlo con parole semplici.</p></details>
         <details><summary>Come lavoriamo se siamo in città diverse?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Ti mando un link di prova e guardi il sito dal tuo telefono mentre prende forma. Le modifiche le decidiamo su WhatsApp o in una videochiamata breve. Se la tua attività è a Vibo Valentia o in Calabria, vengo volentieri anche in sede.</p></details>
       </div>
     </div>
