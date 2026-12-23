@@ -42,6 +42,10 @@
     document.addEventListener('click', (e) => {
       if (nav.classList.contains('is-open') && !nav.contains(e.target)) setMenu(false);
     });
+    // con Tab si esce dall'ultimo link: il menu si chiude, non resta aperto sopra la pagina
+    nav.addEventListener('focusout', (e) => {
+      if (nav.classList.contains('is-open') && e.relatedTarget && !nav.contains(e.relatedTarget)) setMenu(false);
+    });
   }
 
   /* ---------- Header e barra WhatsApp chiari sopra la banda latte, con sfumatura sul bordo ----------
@@ -125,7 +129,8 @@
   }
   if (bar && 'IntersectionObserver' in window) {
     const hero = $('.hero');
-    const ends = [$('#contatti'), $('.foot')].filter(Boolean);
+    // pagine servizio: quando si vede il pulsante WhatsApp del riquadro preventivo la barra esce, così non lo copre
+    const ends = [$('#contatti'), $('.foot'), $('.doc-price .btn')].filter(Boolean);
     const seen = new Map();
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => seen.set(en.target, en.isIntersecting));
@@ -202,6 +207,11 @@
     const target = id.length > 1 && document.querySelector(id);
     if (!target) return;
     e.preventDefault();
+    // come un link normale: l'indirizzo prende l'ancora e il focus arriva alla sezione (tastiera, lettori di schermo, link da condividere)
+    const hash = id === '#main' ? '' : id;
+    if (location.hash !== hash) history.pushState(null, '', hash || location.pathname + location.search);
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
     const y = id === '#main' ? 0 : Math.max(0, target.getBoundingClientRect().top + scrollY - 88);
     const dist = Math.abs(y - scrollY);
     if (dist < 2) return;
@@ -419,7 +429,7 @@
     setSpan();
     ST.addEventListener('refreshInit', setSpan);
     setProgress(0);
-    gsap.to(track, {
+    const slide = gsap.to(track, {
       x: () => -dist(),
       ease: 'none',
       scrollTrigger: {
@@ -428,8 +438,24 @@
         onUpdate: (self) => setProgress(self.progress)
       }
     });
+    // tastiera: se il focus arriva su una card fuori schermo, la pagina scorre fino al punto in cui quella card è al centro
+    const onFocus = (e) => {
+      const card = e.target.closest('.wk');
+      const st = slide.scrollTrigger;
+      const d = dist();
+      if (!card || !st || !d) return;
+      const r = card.getBoundingClientRect();
+      const w = document.documentElement.clientWidth;
+      if (r.left >= 0 && r.right <= w) return;
+      const x = Math.min(d, Math.max(0, r.left - track.getBoundingClientRect().left - (w - r.width) / 2));
+      const y = st.start + (x / d) * (st.end - st.start);
+      if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+      else scrollTo({ top: y, behavior: 'instant' });
+    };
+    track.addEventListener('focusin', onFocus);
     return () => {
       html.classList.remove('is-hscroll');
+      track.removeEventListener('focusin', onFocus);
       ST.removeEventListener('refreshInit', setSpan);
       box.style.removeProperty('--hd');
       gsap.set(track, { clearProps: 'transform' });

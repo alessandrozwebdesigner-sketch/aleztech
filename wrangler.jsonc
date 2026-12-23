@@ -1,0 +1,14 @@
+{
+	// Worker "aleztech": solo file statici. Stessa configurazione che wrangler creava da solo a ogni pubblicazione,
+	// più la pagina 404: senza questa riga un indirizzo sbagliato rispondeva con una pagina vuota.
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "aleztech",
+	"compatibility_date": "2026-12-10",
+	"observability": {
+		"enabled": true
+	},
+	"assets": {
+		"directory": ".",
+		"not_found_handling": "404-page"
+	}
+}

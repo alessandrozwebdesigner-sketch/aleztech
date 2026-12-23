@@ -1,4 +1,4 @@
-# Cloudflare Pages: intestazioni HTTP (il file non si vede sul sito)
+# Cloudflare Workers, file statici: intestazioni HTTP (il file non si vede sul sito)
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -20,6 +20,13 @@
   Cache-Control: public, max-age=604800
 /*.png
   Cache-Control: public, max-age=604800
+# immagini e font della cartella assets: nomi stabili, cambiano di rado (i .png sono già nella regola qui sopra)
+/assets/*.webp
+  Cache-Control: public, max-age=2592000
+/assets/*.svg
+  Cache-Control: public, max-age=2592000
+/assets/*.woff2
+  Cache-Control: public, max-age=2592000
 # la foto di "Chi sono" ha ?v=N nel link: se la cambi, alza il numero
 /alessandro.webp
   Cache-Control: public, max-age=2592000

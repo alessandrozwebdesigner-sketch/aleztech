@@ -124,7 +124,8 @@
   line-height: 1.55;
 }
 .demo [id] { scroll-margin-top: 120px; }
-.demo h1, .demo h2, .demo h3, .demo p, .demo dl, .demo dd, .demo ul, .demo ol { margin: 0; }
+/* :where() anche qui: prima questa regola batteva i margini delle classi (.d-strengths, .d-after, .d-sample…) e i blocchi restavano attaccati */
+:where(.demo) :is(h1, h2, h3, p, dl, dd, ul, ol) { margin: 0; }
 .demo ul, .demo ol { padding: 0; list-style: none; }
 /* :where() tiene queste due regole leggerissime: pulsanti e link con una classe decidono da soli font e colore */
 :where(.demo) a { color: inherit; }
@@ -341,6 +342,8 @@
 .d-foot p { color: var(--d-muted); font-size: .9rem; }
 .d-foot-links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .9rem; font-weight: 600; }
 .d-foot-links a { text-underline-offset: 4px; }
+/* bersagli di almeno 24 px: loghi e link dei piè di pagina erano alti 21-22 px */
+.demo-bar .logo, .d-logo, .d-foot-links a, .site-footer .footer-links a { padding-block: 2px; }
 .d-foot-note { margin-top: 20px !important; font-size: .8rem !important; }
 /* dicitura legale delle demo: ben leggibile, su una fascia sua */
 .demo .d-foot .d-foot-note {

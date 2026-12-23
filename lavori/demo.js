@@ -38,6 +38,11 @@
     e.preventDefault();
     toast(t.dataset.toast);
   });
+  // questi link non portano da nessuna parte: per tastiera e lettori di schermo sono pulsanti (Spazio compreso)
+  d.querySelectorAll('a[data-toast]').forEach((a) => {
+    a.setAttribute('role', 'button');
+    a.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); a.click(); } });
+  });
 
   /* ---------- Schede (menu, trattamenti, corsi): clic e frecce della tastiera ---------- */
   d.querySelectorAll('[data-tabs]').forEach((list) => {
@@ -326,9 +331,10 @@
       else { jumpTo(0); setMode('waiting'); timer = setTimeout(run, 400); }
     });
 
-    // parte da solo, ma non per chi arriva su un'ancora o torna indietro col browser
+    // parte da solo, ma non per chi arriva su un'ancora, torna indietro col browser o ha chiesto meno movimento
     const nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
-    if (window.location.hash || (nav && nav.type === 'back_forward')) { setMode('paused'); return; }
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (window.location.hash || (nav && nav.type === 'back_forward') || calm) { setMode('paused'); return; }
     setMode('waiting');
     bar.style.transform = 'scaleX(0)';
     // 0,4 secondi fermo in cima, contati da quando la pagina e' pronta
