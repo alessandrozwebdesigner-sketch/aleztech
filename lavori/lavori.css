@@ -343,7 +343,7 @@
 .d-foot-links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .9rem; font-weight: 600; }
 .d-foot-links a { text-underline-offset: 4px; }
 /* bersagli di almeno 24 px: loghi e link dei piè di pagina erano alti 21-22 px */
-.demo-bar .logo, .d-logo, .d-foot-links a, .site-footer .footer-links a { padding-block: 2px; }
+.demo-bar .logo, .d-logo, .d-nav-link, .d-foot-links a, .site-footer .footer-links a { padding-block: 2px; }
 .d-foot-note { margin-top: 20px !important; font-size: .8rem !important; }
 /* dicitura legale delle demo: ben leggibile, su una fascia sua */
 .demo .d-foot .d-foot-note {

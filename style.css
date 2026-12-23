@@ -311,7 +311,8 @@ main:focus,[tabindex="-1"]:focus{outline:none}
 .is-staged .chapter{display:flex;align-items:center;min-height:100vh;min-height:100svh;padding:calc(var(--head) + 40px) 0 48px}
 .is-staged .chapter{min-height:90vh;min-height:90svh}
 .is-staged .chapter:last-child{min-height:120vh;min-height:120svh;padding-bottom:calc(30vh + 48px);padding-bottom:calc(30svh + 48px)}
-.is-staged .chapter .phone{display:none}
+/* tolti dalla vista, non dai lettori di schermo: la descrizione del telefono (aria-label) resta nel suo capitolo */
+.is-staged .chapter .phone{position:absolute;width:1px;height:1px;margin:0;padding:0;border:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}
 .is-staged .story__stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;height:100vh;height:100svh;padding:calc(var(--head) + 28px) 0 28px}
 .phone--stage{--pw:min(300px,calc((100vh - 230px) / 2.05));--pw:min(300px,calc((100svh - 230px) / 2.05))}
 .steps-pill{display:flex;gap:8px}
