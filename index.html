@@ -32,13 +32,13 @@
 <meta name="twitter:image:alt" content="Alez Tech, Vibo Valentia: siti che portano clienti">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
-<link rel="preload" as="image" href="assets/m-studio-cuspide.webp" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=20261223f">
+<link rel="preload" as="image" href="assets/m-studio-cuspide.webp" imagesrcset="assets/m-studio-cuspide.webp 390w, assets/m-studio-cuspide-585.webp 585w" imagesizes="240px" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=20261223g">
 <script>document.documentElement.classList.add('js')</script>
-<script src="vendor/gsap.min.js?v=20261223f" defer></script>
-<script src="vendor/ScrollTrigger.min.js?v=20261223f" defer></script>
-<script src="vendor/lenis.min.js?v=20261223f" defer></script>
-<script src="main.js?v=20261223f" defer></script>
+<script src="vendor/gsap.min.js?v=20261223g" defer></script>
+<script src="vendor/ScrollTrigger.min.js?v=20261223g" defer></script>
+<script src="vendor/lenis.min.js?v=20261223g" defer></script>
+<script src="main.js?v=20261223g" defer></script>
 
 <script type="application/ld+json">
 {
@@ -178,6 +178,8 @@
   <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu">
     <svg class="i i--open" aria-hidden="true"><use href="#i-menu"/></svg><svg class="i i--close" aria-hidden="true"><use href="#i-x"/></svg><span class="nav__menu-t">Menu</span>
   </button>
+  <!-- senza JavaScript il pulsante non può aprire il menu: lo apre questo link (regola .menu:target in style.css) -->
+  <noscript><a class="nav__menu" href="#menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg><span class="nav__menu-t">Menu</span></a></noscript>
   <a class="btn btn--wa btn--glow btn--sm nav__cta" href="https://wa.me/393518383865?text=Ciao%20Alessandro%2C%20ti%20scrivo%20dal%20sito%20Alez%20Tech.%20Ti%20racconto%20la%20mia%20attivit%C3%A0%3A%20" target="_blank" rel="noopener">
     <span class="btn__wa"><svg class="i" aria-hidden="true"><use href="#i-walogo"/></svg></span>Scrivimi
   </a>
@@ -202,6 +204,7 @@
         <li><a href="automazioni-whatsapp/">Automazioni WhatsApp</a></li>
         <li><a href="logo-grafica-menu-qr/">Logo, grafica e menu QR</a></li>
       </ul>
+      <noscript><a class="menu__close" href="#top">Chiudi il menu</a></noscript>
     </nav>
   </div>
 </header>
@@ -227,7 +230,7 @@
         </div>
         <div class="proof">
           <a class="tp tp--hero" href="https://it.trustpilot.com/review/aleztech.it" target="_blank" rel="noopener"><img src="assets/trustpilot-5-stelle.svg" width="96" height="18" alt="" decoding="async"><span class="tp__t">3 recensioni su Trustpilot, tutte a 5 stelle</span><span class="sr"> (si apre in una nuova scheda)</span></a>
-          <p class="zero"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Rispondo io su WhatsApp, entro 24 ore</p>
+          <p class="zero"><img class="zero__me" src="assets/alessandro-volto-160.webp" width="40" height="40" alt="" decoding="async"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Rispondo io su WhatsApp, entro 24 ore</p>
         </div>
       </div>
 
@@ -249,7 +252,7 @@
         <div class="phone phone--hero" role="img" aria-label="Demo Studio Cuspide vista da telefono: il titolo «Il dentista che ti spiega tutto prima di iniziare» e il pulsante Prenota una visita">
           <div class="phone__screen">
             <span class="phone__island" aria-hidden="true"></span>
-            <div class="shot"><img src="assets/m-studio-cuspide.webp" width="390" height="1800" alt="" fetchpriority="high" decoding="async"></div>
+            <div class="shot"><img src="assets/m-studio-cuspide.webp" srcset="assets/m-studio-cuspide.webp 390w, assets/m-studio-cuspide-585.webp 585w" sizes="240px" width="390" height="1800" alt="" fetchpriority="high" decoding="async"></div>
             <div class="notif" aria-hidden="true">
               <span class="notif__ico"><svg class="i"><use href="#i-wa"/></svg></span>
               <div>
@@ -359,7 +362,7 @@
                 <div class="scr scr--site">
                   <div class="url"><svg class="i"><use href="#i-lock"/></svg><span>demo · aleztech.it</span></div>
                   <div class="site">
-                    <div class="site__track"><img src="assets/m-dodici-braccia.webp" width="390" height="1800" alt="" loading="lazy" decoding="async"></div>
+                    <div class="site__track"><img src="assets/m-dodici-braccia.webp" srcset="assets/m-dodici-braccia.webp 390w, assets/m-dodici-braccia-585.webp 585w" sizes="(min-width:960px) 330px, 250px" width="390" height="1800" alt="" loading="lazy" decoding="async"></div>
                   </div>
                 </div>
               </div>
@@ -511,7 +514,7 @@
       </div>
       <div class="progress" aria-hidden="true">
         <p class="progress__hint"><svg class="i"><use href="#i-swipe"/></svg>Scorri</p>
-        <p class="progress__n"><span class="progress__now">01</span> / 07</p>
+        <p class="progress__n"><span class="progress__k">Clienti</span> <span class="progress__now">01</span> / <span class="progress__tot">03</span></p>
         <span class="progress__bar"><span class="progress__fill"></span></span>
       </div>
     </div>
@@ -522,14 +525,14 @@
           <article class="wk__card">
             <div class="wk__media">
               <div class="wk__browser"><span class="wk__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/am-solutions-card-800.webp" srcset="assets/am-solutions-card-800.webp 800w, assets/am-solutions-card-1200.webp 1200w" sizes="(min-width:960px) 560px, 84vw" width="1200" height="795" alt="Sito di A M Solutions visto da computer: titolo «Noleggia. Compra. Assicura.», tre schede per noleggio, auto usate e assicurazioni, e le auto in vendita" loading="lazy" decoding="async"></div>
-              <div class="wk__phone"><div class="wk__screen"><img src="assets/m-am-solutions-card.webp" width="390" height="860" alt="Lo stesso sito visto da telefono: titolo, le tre schede noleggio, auto usate e assicurazioni, e la prima auto in vendita con prezzo e chilometri" loading="lazy" decoding="async"></div></div>
+              <div class="wk__phone"><div class="wk__screen"><img src="assets/m-am-solutions-card.webp" srcset="assets/m-am-solutions-card-195.webp 195w, assets/m-am-solutions-card.webp 390w" sizes="96px" width="390" height="860" alt="Lo stesso sito visto da telefono: titolo, le tre schede noleggio, auto usate e assicurazioni, e la prima auto in vendita con prezzo e chilometri" loading="lazy" decoding="async"></div></div>
             </div>
             <div class="wk__body">
               <span class="tag tag--real">Cliente reale</span>
+              <a class="tp" href="https://it.trustpilot.com/reviews/6b2383e334b475a8c41a95fd" target="_blank" rel="noopener"><img src="assets/trustpilot-5-stelle.svg" width="96" height="18" alt="" loading="lazy" decoding="async"><img class="tp__logo" src="assets/trustpilot-logo.svg" width="74" height="18" alt="" loading="lazy" decoding="async"><span class="sr">Recensione di A M Solutions su Trustpilot: 5 stelle su 5 (si apre in una nuova scheda)</span></a>
               <h3 class="wk__t">A M Solutions</h3>
               <p class="wk__d">Sito per noleggio, vendita auto e assicurazioni</p>
               <a class="wk__link" href="https://www.amsolutionsvibo.it/" target="_blank" rel="noopener">Apri il sito<span class="sr"> di A M Solutions (si apre in una nuova scheda)</span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
-              <a class="tp" href="https://it.trustpilot.com/reviews/6b2383e334b475a8c41a95fd" target="_blank" rel="noopener"><img src="assets/trustpilot-5-stelle.svg" width="96" height="18" alt="" loading="lazy" decoding="async"><img class="tp__logo" src="assets/trustpilot-logo.svg" width="74" height="18" alt="" loading="lazy" decoding="async"><span class="sr">Recensione di A M Solutions su Trustpilot: 5 stelle su 5 (si apre in una nuova scheda)</span></a>
             </div>
           </article>
         </li>
@@ -537,14 +540,14 @@
           <article class="wk__card">
             <div class="wk__media">
               <div class="wk__browser"><span class="wk__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/gma-auto-card-800.webp" srcset="assets/gma-auto-card-800.webp 800w, assets/gma-auto-card-1200.webp 1200w" sizes="(min-width:960px) 560px, 84vw" width="1200" height="795" alt="Sito di GMA Auto visto da computer: il piazzale di Filandari con il titolo “Prima la vedi, poi decidi” e le auto disponibili con foto, prezzo e chilometri" loading="lazy" decoding="async"></div>
-              <div class="wk__phone"><div class="wk__screen"><img src="assets/m-gma-auto-card.webp" width="390" height="860" alt="Lo stesso sito visto da telefono: il piazzale, il titolo e il pulsante Guarda le auto disponibili" loading="lazy" decoding="async"></div></div>
+              <div class="wk__phone"><div class="wk__screen"><img src="assets/m-gma-auto-card.webp" srcset="assets/m-gma-auto-card-195.webp 195w, assets/m-gma-auto-card.webp 390w" sizes="96px" width="390" height="860" alt="Lo stesso sito visto da telefono: il piazzale, il titolo e il pulsante Guarda le auto disponibili" loading="lazy" decoding="async"></div></div>
             </div>
             <div class="wk__body">
               <span class="tag tag--real">Cliente reale</span>
+              <a class="tp" href="https://it.trustpilot.com/reviews/6b1328970bc0453876df15e2" target="_blank" rel="noopener"><img src="assets/trustpilot-5-stelle.svg" width="96" height="18" alt="" loading="lazy" decoding="async"><img class="tp__logo" src="assets/trustpilot-logo.svg" width="74" height="18" alt="" loading="lazy" decoding="async"><span class="sr">Recensione di GMA Auto su Trustpilot: 5 stelle su 5 (si apre in una nuova scheda)</span></a>
               <h3 class="wk__t">GMA Auto</h3>
               <p class="wk__d">Sito per autosalone e officina</p>
               <a class="wk__link" href="https://gmafratellimaccarrone.it/" target="_blank" rel="noopener">Apri il sito<span class="sr"> di GMA Auto (si apre in una nuova scheda)</span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
-              <a class="tp" href="https://it.trustpilot.com/reviews/6b1328970bc0453876df15e2" target="_blank" rel="noopener"><img src="assets/trustpilot-5-stelle.svg" width="96" height="18" alt="" loading="lazy" decoding="async"><img class="tp__logo" src="assets/trustpilot-logo.svg" width="74" height="18" alt="" loading="lazy" decoding="async"><span class="sr">Recensione di GMA Auto su Trustpilot: 5 stelle su 5 (si apre in una nuova scheda)</span></a>
             </div>
           </article>
         </li>
@@ -552,14 +555,14 @@
           <article class="wk__card">
             <div class="wk__media">
               <div class="wk__browser"><span class="wk__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/stetorn-card-800.webp" srcset="assets/stetorn-card-800.webp 800w, assets/stetorn-card-1200.webp 1200w" sizes="(min-width:960px) 560px, 84vw" width="1200" height="795" alt="Sito di Stetorn visto da computer: home con il messaggio “Il pezzo non si trova più? Te lo rifacciamo nuovo” e il pulsante per il preventivo gratuito" loading="lazy" decoding="async"></div>
-              <div class="wk__phone"><div class="wk__screen"><img src="assets/m-stetorn.webp" width="390" height="780" alt="Lo stesso sito visto da telefono: titolo, testo e i pulsanti per chiedere il preventivo o mandare una foto su WhatsApp" loading="lazy" decoding="async"></div></div>
+              <div class="wk__phone"><div class="wk__screen"><img src="assets/m-stetorn.webp" srcset="assets/m-stetorn-195.webp 195w, assets/m-stetorn.webp 390w" sizes="96px" width="390" height="780" alt="Lo stesso sito visto da telefono: titolo, testo e i pulsanti per chiedere il preventivo o mandare una foto su WhatsApp" loading="lazy" decoding="async"></div></div>
             </div>
             <div class="wk__body">
               <span class="tag tag--real">Cliente reale</span>
+              <a class="tp" href="https://it.trustpilot.com/reviews/6ae4a1e70a67880102b14215" target="_blank" rel="noopener"><img src="assets/trustpilot-5-stelle.svg" width="96" height="18" alt="" loading="lazy" decoding="async"><img class="tp__logo" src="assets/trustpilot-logo.svg" width="74" height="18" alt="" loading="lazy" decoding="async"><span class="sr">Recensione di Stetorn su Trustpilot: 5 stelle su 5 (si apre in una nuova scheda)</span></a>
               <h3 class="wk__t">Stetorn</h3>
               <p class="wk__d">Sito vetrina per ricambi meccanici su misura</p>
               <a class="wk__link" href="https://www.stetorn.it/" target="_blank" rel="noopener">Apri il sito<span class="sr"> di Stetorn (si apre in una nuova scheda)</span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
-              <a class="tp" href="https://it.trustpilot.com/review/aleztech.it" target="_blank" rel="noopener"><img src="assets/trustpilot-5-stelle.svg" width="96" height="18" alt="" loading="lazy" decoding="async"><img class="tp__logo" src="assets/trustpilot-logo.svg" width="74" height="18" alt="" loading="lazy" decoding="async"><span class="sr">Recensioni di Alez Tech su Trustpilot: 5 stelle su 5 (si apre in una nuova scheda)</span></a>
             </div>
           </article>
         </li>
@@ -567,7 +570,7 @@
           <article class="wk__card">
             <div class="wk__media">
               <div class="wk__browser"><span class="wk__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/dodici-braccia-card-800.webp" srcset="assets/dodici-braccia-card-800.webp 800w, assets/dodici-braccia-card-1200.webp 1200w" sizes="(min-width:960px) 560px, 84vw" width="1200" height="795" alt="Demo Dodici Braccia vista da computer: sito vetrina di un'osteria di mare con foto del locale, menu del giorno con i prezzi e pulsante per prenotare un tavolo" loading="lazy" decoding="async"></div>
-              <div class="wk__phone"><div class="wk__screen"><img src="assets/m-dodici-braccia-card.webp" width="390" height="860" alt="La stessa demo vista da telefono: titolo «Cucina di mare a picco sull'Adriatico» e pulsante Prenota un tavolo" loading="lazy" decoding="async"></div></div>
+              <div class="wk__phone"><div class="wk__screen"><img src="assets/m-dodici-braccia-card.webp" srcset="assets/m-dodici-braccia-card-195.webp 195w, assets/m-dodici-braccia-card.webp 390w" sizes="96px" width="390" height="860" alt="La stessa demo vista da telefono: titolo «Cucina di mare a picco sull'Adriatico» e pulsante Prenota un tavolo" loading="lazy" decoding="async"></div></div>
             </div>
             <div class="wk__body">
               <span class="tag tag--demo">Demo</span>
@@ -581,7 +584,7 @@
           <article class="wk__card">
             <div class="wk__media">
               <div class="wk__browser"><span class="wk__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/rossobrace-card-800.webp" srcset="assets/rossobrace-card-800.webp 800w, assets/rossobrace-card-1200.webp 1200w" sizes="(min-width:960px) 560px, 84vw" width="1200" height="795" alt="Demo Rossobrace vista da computer: negozio online di prodotti piccanti calabresi con catalogo, prezzi, pulsanti per aggiungere al carrello e informazioni sulla spedizione" loading="lazy" decoding="async"></div>
-              <div class="wk__phone"><div class="wk__screen"><img src="assets/m-rossobrace-card.webp" width="390" height="860" alt="La stessa demo vista da telefono: titolo «Fatti a mano sulle colline calabresi, spediti in tutta Italia» e pulsante Vai al negozio" loading="lazy" decoding="async"></div></div>
+              <div class="wk__phone"><div class="wk__screen"><img src="assets/m-rossobrace-card.webp" srcset="assets/m-rossobrace-card-195.webp 195w, assets/m-rossobrace-card.webp 390w" sizes="96px" width="390" height="860" alt="La stessa demo vista da telefono: titolo «Fatti a mano sulle colline calabresi, spediti in tutta Italia» e pulsante Vai al negozio" loading="lazy" decoding="async"></div></div>
             </div>
             <div class="wk__body">
               <span class="tag tag--demo">Demo</span>
@@ -595,7 +598,7 @@
           <article class="wk__card">
             <div class="wk__media">
               <div class="wk__browser"><span class="wk__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/studio-cuspide-card-800.webp" srcset="assets/studio-cuspide-card-800.webp 800w, assets/studio-cuspide-card-1200.webp 1200w" sizes="(min-width:960px) 560px, 84vw" width="1200" height="795" alt="Demo Studio Cuspide vista da computer: sito di uno studio dentistico con calendario per prenotare la visita, elenco dei trattamenti e pulsante per chiamare" loading="lazy" decoding="async"></div>
-              <div class="wk__phone"><div class="wk__screen"><img src="assets/m-studio-cuspide-card.webp" width="390" height="860" alt="La stessa demo vista da telefono: titolo «Il dentista che ti spiega tutto prima di iniziare» e calendario degli orari" loading="lazy" decoding="async"></div></div>
+              <div class="wk__phone"><div class="wk__screen"><img src="assets/m-studio-cuspide-card.webp" srcset="assets/m-studio-cuspide-card-195.webp 195w, assets/m-studio-cuspide-card.webp 390w" sizes="96px" width="390" height="860" alt="La stessa demo vista da telefono: titolo «Il dentista che ti spiega tutto prima di iniziare» e calendario degli orari" loading="lazy" decoding="async"></div></div>
             </div>
             <div class="wk__body">
               <span class="tag tag--demo">Demo</span>
@@ -609,7 +612,7 @@
           <article class="wk__card">
             <div class="wk__media">
               <div class="wk__browser"><span class="wk__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/planata-card-800.webp" srcset="assets/planata-card-800.webp 800w, assets/planata-card-1200.webp 1200w" sizes="(min-width:960px) 560px, 84vw" width="1200" height="795" alt="Demo Planata vista da computer: landing page di una scuola di kitesurf con corso base di tre giorni, gruppi piccoli, attrezzatura compresa e prenotazione su WhatsApp" loading="lazy" decoding="async"></div>
-              <div class="wk__phone"><div class="wk__screen"><img src="assets/m-planata-card.webp" width="390" height="860" alt="La stessa demo vista da telefono: titolo «Vola sul mare di Baia del Vento» e pulsante Prenota la prima lezione" loading="lazy" decoding="async"></div></div>
+              <div class="wk__phone"><div class="wk__screen"><img src="assets/m-planata-card.webp" srcset="assets/m-planata-card-195.webp 195w, assets/m-planata-card.webp 390w" sizes="96px" width="390" height="860" alt="La stessa demo vista da telefono: titolo «Vola sul mare di Baia del Vento» e pulsante Prenota la prima lezione" loading="lazy" decoding="async"></div></div>
             </div>
             <div class="wk__body">
               <span class="tag tag--demo">Demo</span>
@@ -676,7 +679,7 @@
       </div>
       <div class="promise">
         <p class="promise__k">La mia garanzia</p>
-        <p class="promise__h">Prima vedi la bozza<span class="pt">.</span> Se non ti convince<span class="pt">,</span> non paghi<span class="pt">.</span></p>
+        <p class="promise__h"><span class="promise__l">Prima vedi la bozza<span class="pt">.</span></span> Se non ti convince<span class="pt">,</span> <span class="nb">non paghi<span class="pt">.</span></span></p>
         <a class="btn btn--light" href="https://wa.me/393518383865?text=Ciao%20Alessandro%2C%20ti%20scrivo%20dal%20sito%20Alez%20Tech.%20Vorrei%20un%20preventivo%20per%20la%20mia%20attivit%C3%A0%3A%20" target="_blank" rel="noopener"><span class="btn__wa"><svg class="i" aria-hidden="true"><use href="#i-walogo"/></svg></span>Chiedi il preventivo gratis<span class="sr"> su WhatsApp (si apre in una nuova scheda)</span></a>
       </div>
     </div>
@@ -785,7 +788,7 @@
           <li><a href="https://wa.me/393518383865?text=Ciao%20Alessandro%2C%20mi%20serve%20una%20landing%20page%20per%20un%20evento." target="_blank" rel="noopener">Mi serve una landing per un evento<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         </ul>
         <a class="field" href="https://wa.me/393518383865?text=Ciao%20Alessandro%2C%20ti%20scrivo%20dal%20sito%20Alez%20Tech.%20Ti%20racconto%20la%20mia%20attivit%C3%A0%3A%20" target="_blank" rel="noopener">
-          <span>Scrivi ad Alessandro…</span>
+          <span>Scrivi ad Alessandro</span>
           <span class="field__send" aria-hidden="true"><svg class="i"><use href="#i-send"/></svg></span>
         </a>
       </div>
@@ -797,7 +800,6 @@
 <footer class="foot">
   <div class="wrap">
     <div class="foot__top">
-      <span class="logo-crop foot__logo"><img src="assets/alez-tech-logo-orizzontale-sfondi-scuri.svg" width="1022" height="360" alt="Alez Tech" loading="lazy" decoding="async"></span>
       <nav class="foot__nav" aria-label="Servizi">
         <ul role="list">
           <li><a href="landing-page/">Landing page</a></li>

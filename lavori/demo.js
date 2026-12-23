@@ -1,5 +1,5 @@
 /* Alez Tech: le demo interattive.
-   1. Tour automatico: all'apertura la pagina scorre da sola fino al fondo.
+   1. Tour su richiesta: dal pulsante «Guarda il tour» la pagina scorre da sola fino al fondo.
       Al primo tocco, rotella, tasto o scorrimento a mano il tour si ferma e la demo e' tua.
    2. Comandi veri: schede, filtri, scelte, contatori, carrello con totale e spedizione.
    Nessun dato esce dalla pagina: messaggi, richieste e ordini sono simulati e la pagina lo dice. */
@@ -185,6 +185,7 @@
     const checkout = box.querySelector('[data-checkout]');
     const result = box.querySelector('[data-cart-result]');
     const counts = d.querySelectorAll('[data-cart-count]');
+    const status = box.querySelector('[data-cart-status]');
 
     const render = () => {
       list.textContent = '';
@@ -195,6 +196,7 @@
         pieces += line.qty;
         const row = d.createElement('li');
         row.className = 'd-cart-line';
+        row.dataset.id = id;
         row.innerHTML = `<span><b></b><br><small></small></span>
           <span class="d-stepper"><button class="d-step" type="button" aria-label="Togli uno">−</button><output></output><button class="d-step" type="button" aria-label="Aggiungi uno">+</button></span>
           <b class="d-price"></b>`;
@@ -203,6 +205,8 @@
         row.querySelector('output').textContent = String(line.qty);
         row.querySelector('.d-price').textContent = euro(line.price * line.qty);
         const [minus, plus] = row.querySelectorAll('.d-step');
+        minus.dataset.d = '-1';
+        plus.dataset.d = '1';
         minus.addEventListener('click', () => change(id, -1));
         plus.addEventListener('click', () => change(id, 1));
         list.appendChild(row);
@@ -234,7 +238,12 @@
       if (line.qty <= 0) lines.delete(id);
       else lines.set(id, line);
       if (result) result.hidden = true;
+      // il ridisegno ricrea i pulsanti: il focus torna su quello premuto (o sulla riga rimasta, o sulla lista vuota)
+      const hadFocus = list.contains(d.activeElement);
       render();
+      if (hadFocus) (list.querySelector(`[data-id="${id}"] [data-d="${delta}"]`) || list.querySelector('[data-d="1"]') || list).focus({ preventScroll: true });
+      // annuncio breve solo dai pulsanti del carrello: dal catalogo parla gia' l'avviso in basso
+      if (!product) status.textContent = `${line.name}: ${line.qty > 0 ? `${line.qty} nel carrello` : 'tolto dal carrello'}. Totale ${box.dataset.total}.`;
     };
     d.querySelectorAll('[data-product]').forEach((card) => {
       const product = { name: card.dataset.name, price: Number(card.dataset.price) };
@@ -256,8 +265,8 @@
     render();
   })();
 
-  /* ---------- Tour automatico: la pagina scorre da sola ----------
-     Dopo 0,4 secondi la pagina scorre davvero, con lo scroll nativo della finestra: niente transform sul
+  /* ---------- Tour: la pagina scorre da sola, solo su richiesta ----------
+     Premuto «Guarda il tour», dopo 0,4 secondi la pagina scorre davvero, con lo scroll nativo della finestra: niente transform sul
      contenuto. A ogni fotogramma tourScrollPos cresce di 0,115 px per millisecondo trascorso (115 px al secondo)
      e la finestra va li', con i decimali (il browser la posa sul pixel fisico dello schermo).
      Al primo tocco, clic, rotella, tasto o "Ferma" si cancella soltanto il fotogramma in attesa: nessuno
@@ -270,6 +279,7 @@
     const bar = ui.querySelector('.tour-bar i');
     const SPEED = 115; // px al secondo
     const LABELS = {
+      idle: ['', 'Guarda il tour'],
       waiting: ['La pagina scorre da sola. Toccala per fermarla e provarla.', 'Ferma'],
       running: ['La pagina scorre da sola. Toccala per fermarla e provarla.', 'Ferma'],
       paused: ['Tour in pausa: ora scorri e prova la demo', 'Riprendi il tour'],
@@ -281,11 +291,14 @@
     let tourScrollPos = 0;
     let last = 0;
 
+    // tondo in barra: in pausa, a tour finito e, prima di partire, appena la pagina non e' piu' in cima
+    const compact = () => ui.classList.toggle('is-compact', mode === 'paused' || mode === 'done' || (mode === 'idle' && window.scrollY > 12));
     const setMode = (m) => {
       mode = m;
       ui.dataset.state = m;
       ui.hidden = false;
       [text.textContent, btn.textContent] = LABELS[m];
+      compact();
     };
     const maxY = () => Math.max(0, root.scrollHeight - window.innerHeight);
     const step = (now) => {
@@ -331,15 +344,9 @@
       else { jumpTo(0); setMode('waiting'); timer = setTimeout(run, 400); }
     });
 
-    // parte da solo, ma non per chi arriva su un'ancora, torna indietro col browser o ha chiesto meno movimento
-    const nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (window.location.hash || (nav && nav.type === 'back_forward') || calm) { setMode('paused'); return; }
-    setMode('waiting');
+    // non parte mai da solo: aspetta il pulsante
+    window.addEventListener('scroll', compact, { passive: true });
     bar.style.transform = 'scaleX(0)';
-    // 0,4 secondi fermo in cima, contati da quando la pagina e' pronta
-    const go = () => { timer = setTimeout(() => { if (mode === 'waiting') run(); }, 400); };
-    if (d.readyState === 'complete') go();
-    else window.addEventListener('load', go, { once: true });
+    setMode('idle');
   })();
 })();

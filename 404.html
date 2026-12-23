@@ -8,9 +8,9 @@
 <meta name="robots" content="noindex">
 <title>Pagina non trovata | Alez Tech</title>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=20261223f">
+<link rel="stylesheet" href="/style.css?v=20261223g">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/main.js?v=20261223f" defer></script>
+<script src="/main.js?v=20261223g" defer></script>
 </head>
 <body class="page-doc">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -56,6 +56,8 @@
   <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu">
     <svg class="i i--open" aria-hidden="true"><use href="#i-menu"/></svg><svg class="i i--close" aria-hidden="true"><use href="#i-x"/></svg><span class="nav__menu-t">Menu</span>
   </button>
+  <!-- senza JavaScript il pulsante non può aprire il menu: lo apre questo link (regola .menu:target in style.css) -->
+  <noscript><a class="nav__menu" href="#menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg><span class="nav__menu-t">Menu</span></a></noscript>
   <a class="btn btn--wa btn--glow btn--sm nav__cta" href="https://wa.me/393518383865?text=Ciao%20Alessandro%2C%20ti%20scrivo%20dal%20sito%20Alez%20Tech.%20Ti%20racconto%20la%20mia%20attivit%C3%A0%3A%20" target="_blank" rel="noopener">
     <span class="btn__wa"><svg class="i" aria-hidden="true"><use href="#i-walogo"/></svg></span>Scrivimi
   </a>
@@ -80,6 +82,7 @@
         <li><a href="/automazioni-whatsapp/">Automazioni WhatsApp</a></li>
         <li><a href="/logo-grafica-menu-qr/">Logo, grafica e menu QR</a></li>
       </ul>
+      <noscript><a class="menu__close" href="#top">Chiudi il menu</a></noscript>
     </nav>
   </div>
 </header>
@@ -98,7 +101,6 @@
 <footer class="foot">
   <div class="wrap">
     <div class="foot__top">
-      <span class="logo-crop foot__logo"><img src="/assets/alez-tech-logo-orizzontale-sfondi-scuri.svg" width="1022" height="360" alt="Alez Tech" loading="lazy" decoding="async"></span>
       <nav class="foot__nav" aria-label="Servizi">
         <ul role="list">
           <li><a href="/landing-page/">Landing page</a></li>

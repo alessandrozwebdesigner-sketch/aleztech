@@ -83,11 +83,6 @@ main:focus,[tabindex="-1"]:focus{outline:none}
 .nav.is-light{background-color:var(--nav-l);box-shadow:0 0 0 1px var(--line-l),0 12px 32px -16px rgba(11,15,25,.3)}
 .nav.is-light .logo-d{display:none}
 .nav.is-light .logo-l{display:block}
-/* mentre il bordo della banda latte passa sotto il menu, il colore lo segue con una sfumatura di 28 px
-   (--edge = posizione del bordo dentro il menu, aggiornata da main.js): niente stacco netto */
-.nav.is-edge,.mbar.is-edge{background-image:linear-gradient(180deg,var(--top) 0,var(--top) calc(var(--edge) - 14px),var(--bot) calc(var(--edge) + 14px),var(--bot) 100%)}
-.is-edge[data-edge="in"]{--top:var(--nav-d);--bot:var(--nav-l)}
-.is-edge[data-edge="out"]{--top:var(--nav-l);--bot:var(--nav-d)}
 .nav.is-light .nav__links a{color:var(--sup)}
 .nav.is-light .nav__links a:hover{color:var(--notte);background:rgba(11,15,25,.06)}
 .nav.is-light .nav__menu{background:rgba(11,15,25,.06);color:var(--notte)}
@@ -122,15 +117,16 @@ main:focus,[tabindex="-1"]:focus{outline:none}
 .btn--wa{position:relative;isolation:isolate;background:var(--ciano);color:var(--notte);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 28px -12px rgba(11,15,25,0.56)}
 .btn--wa .btn__wa{background:var(--notte);color:var(--wa)}
 .btn--wa:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 2px rgba(11,15,25,.35),0 14px 34px -10px rgba(11,15,25,0.6)}
-/* riflesso che attraversa il tasto e anello che si allarga: solo transform e opacity, ogni 5 s */
+/* riflesso che attraversa il tasto e anello che si allarga: solo transform e opacity, tre volte e poi fermi.
+   Il riflesso passa sotto la scritta (z-index:-1): sopra, ogni 5 s la sbiadiva fino a renderla quasi illeggibile */
 .btn--glow{overflow:visible}
 .btn--glow::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;box-shadow:0 0 0 2px rgba(255,255,255,.6);opacity:0;pointer-events:none}
-.btn--glow::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.65) 48%,transparent 66%);background-size:250% 100%;mask:linear-gradient(#000 0 0);opacity:0;pointer-events:none;clip-path:inset(0 round 999px)}
+.btn--glow::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.65) 48%,transparent 66%);background-size:250% 100%;mask:linear-gradient(#000 0 0);opacity:0;pointer-events:none;clip-path:inset(0 round 999px)}
 .btn--glow .btn__wa .i{transform-origin:50% 60%}
 @media (prefers-reduced-motion:no-preference){
-  .past-hero .btn--glow::before{animation:cta-ring 5s var(--ease) 1s infinite}
-  .past-hero .btn--glow::after{animation:cta-shine 5s ease-in-out 1s infinite}
-  .past-hero .btn--glow .btn__wa .i{animation:cta-nod 5s var(--ease) 1s infinite}
+  .past-hero .btn--glow::before{animation:cta-ring 5s var(--ease) 1s 3}
+  .past-hero .btn--glow::after{animation:cta-shine 5s ease-in-out 1s 3}
+  .past-hero .btn--glow .btn__wa .i{animation:cta-nod 5s var(--ease) 1s 3}
 }
 @keyframes cta-ring{0%,52%{opacity:0;transform:scale(1)}58%{opacity:.7}82%,100%{opacity:0;transform:scale(1.18,1.45)}}
 @keyframes cta-shine{0%,30%{opacity:0;background-position:120% 0}34%{opacity:1}52%{opacity:1;background-position:-20% 0}56%,100%{opacity:0;background-position:-20% 0}}
@@ -205,7 +201,7 @@ main:focus,[tabindex="-1"]:focus{outline:none}
 .live{display:inline-flex;align-items:center;gap:8px;margin-top:4px;font-size:13px;font-weight:600;color:var(--chiaro)}
 .live__dot{position:relative;display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ciano);flex:none}
 .live__dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ciano);opacity:0}
-.live__dot.is-live::after{animation:ping 2.4s var(--ease) infinite}
+.live__dot.is-live::after{animation:ping 2.4s var(--ease) 2}
 @keyframes ping{0%{transform:scale(1);opacity:.6}70%,100%{transform:scale(3);opacity:0}}
 
 .tile--phone{grid-area:phone;display:flex;justify-content:center;align-items:flex-start;height:330px;padding:28px 24px 0;background:radial-gradient(70% 60% at 50% 100%,rgba(56,189,248,.16),transparent 70%),var(--notte-2)}
@@ -833,3 +829,98 @@ h1,h2,h3,.h2,.h3,.hero__title,.stat__big,.about__big,.band__h,.promise__h,.wk__t
 .doc-quote{margin:18px 0;padding:22px 24px;border-radius:22px;background:var(--notte-2);box-shadow:inset 0 0 0 1px var(--line)}
 .doc-quote p{font:600 18px/1.45 var(--f-d);color:var(--latte);text-wrap:pretty}
 .doc-quote footer{margin-top:10px;font-size:15px;color:var(--nebbia)}
+
+/* ---------- Fase 4 dell'audit (23/12/2026): grafica ---------- */
+/* G9 · barra in alto: cambio netto tra scuro e chiaro con dissolvenza breve. G17 · larga come i contenuti (1200 px) */
+.nav{width:min(1200px,calc(100% - 20px));transition:box-shadow .25s var(--ease),background-color .25s var(--ease)}
+
+/* G8 · telefono: il volto di Alessandro nella prima schermata, accanto a «Rispondo io» (i riquadri con la foto sono nascosti sotto 760 px) */
+.zero__me{display:none;width:40px;height:40px;flex:none;border-radius:50%;object-fit:cover;outline:1px solid rgba(255,255,255,.1);outline-offset:-1px}
+@media (max-width:759.98px){.zero{gap:10px}.zero__me{display:block}.zero .i{display:none}}
+
+/* G6 e G7 · racconto su computer: capitoli più corti (70 e non 90 svh), titoli e telefono più grandi */
+.is-staged .chapter{min-height:70vh;min-height:70svh}
+.is-staged .chapter:last-child{min-height:100vh;min-height:100svh}
+.is-staged .chapter__text{max-width:600px;gap:18px}
+.is-staged .chapter .h3{font-size:clamp(40px,4.4vw,64px)}
+.is-staged .chapter__n{font-size:15px}
+.is-staged .chapter__text p:not(.chapter__n){max-width:34ch;font-size:clamp(19px,1.6vw,22px)}
+.phone--stage{--pw:min(350px,calc((100vh - 192px) / 2.05));--pw:min(350px,calc((100svh - 192px) / 2.05))}
+
+/* G15 · schede dei lavori: stelle accanto all'etichetta, «Apri» sempre in fondo alla stessa altezza */
+.wk__body{flex:1;grid-template-columns:auto minmax(0,1fr);grid-template-rows:44px auto 1fr auto;align-content:stretch;column-gap:12px}
+.wk__body > *{grid-column:1 / -1}
+.wk__body > .tag{grid-column:1;align-self:center}
+.wk__body > .tp{grid-column:2;grid-row:1;margin-top:0}
+.wk__link{align-self:end}
+@media (max-width:479.98px){.wk__body .tp__logo{display:none}}
+/* contatore diviso tra siti dei clienti e demo: larghezza fissa, la barra accanto non si sposta quando cambia la parola */
+.progress__k{display:inline-block;min-width:7ch;margin-right:4px;text-align:right;color:var(--chiaro)}
+
+/* G16 · garanzia: fondo scuro con bordo indaco, così non si annulla con il piano consigliato; su computer il pulsante riempie la metà destra */
+.promise{margin-top:16px;background:radial-gradient(80% 140% at 100% 0%,rgba(79,70,229,.38),transparent 62%),var(--notte);box-shadow:inset 0 0 0 1px rgba(129,140,248,.4),0 32px 64px -30px rgba(11,15,25,.72)}
+.promise::before{content:none}
+.promise__k{color:var(--ciano)}
+.nb{white-space:nowrap}
+.promise__l{display:block}
+@media (min-width:900px){
+  .promise{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:48px}
+  .promise > .btn{grid-column:2;grid-row:1 / span 2}
+}
+/* G16 · «Per chi lavoro» su telefono: la quinta scheda prende tutta la riga invece di restare sola a metà */
+@media (max-width:639.98px){
+  .sectors__list > li:nth-child(5):nth-last-child(2){grid-column:1 / -1}
+  .sectors__list > li:nth-child(5):nth-last-child(2) .sector{grid-template-columns:minmax(0,1fr) auto;align-content:center;min-height:0}
+  .sectors__list > li:nth-child(5):nth-last-child(2) .sector__go{grid-column:2;grid-row:1}
+}
+/* G16 · «Scrivi ad Alessandro» è un pulsante: prima aveva l'aspetto di un campo dove scrivere */
+.field{justify-content:space-between;background:var(--ciano);color:var(--notte);font:700 16px/1.3 var(--f-d);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.field:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 2px rgba(56,189,248,.35)}
+.field__send{background:var(--notte);color:var(--ciano)}
+
+/* G17 · piè di pagina: un solo logo (quello della firma) e link che vanno a capo in righe pari, senza due voci orfane */
+.foot__top{display:block}
+.foot__nav ul{display:block;text-wrap:balance}
+.foot__nav li{display:inline-block;margin-right:20px}
+/* G17 · niente etichette sotto 13 px, frasi ad almeno 14 */
+.tag,.plan__badge,.menu__k{font-size:13px}
+.me__s,.live,.composer__label,.composer__head small{font-size:14px}
+
+/* C10 · senza JavaScript: il menu su telefono si apre con un link (:target) e la barra WhatsApp resta visibile */
+html:not(.js) button.nav__menu{display:none}
+.menu:target{opacity:1;transform:none;visibility:visible}
+.menu .menu__close{min-height:44px;margin-top:6px;color:var(--ciano);font-size:15px}
+html:not(.js) .mbar{transform:none;visibility:visible}
+html:not(.js) .mbar .btn__wa,html:not(.js) .mbar__t{opacity:1;transform:none}
+
+/* G11 · pagine interne: introduzione vicina al titolo (erano 64 px), righe di lettura più corte (erano 98-109 lettere, ora circa 78) */
+.doc > .doc-lead{margin-top:18px}
+:where(.doc) p{max-width:54ch}
+:where(.doc section ul:not([class]) > li,.doc > ul > li){max-width:54ch}
+/* G11 · pulsante WhatsApp sotto l'introduzione: solo da 900 px, sul telefono c'è già la barra in basso */
+.doc > .doc-act{display:none;margin-top:24px}
+@media (min-width:900px){.doc > .doc-act{display:block}}
+/* G4 · un esempio per pagina, sotto l'introduzione: finestra del browser con telefono, oppure solo telefono con la didascalia accanto */
+.doc-shot{margin:clamp(28px,4vw,40px) 0 0}
+.doc-shot figcaption{margin-top:14px;max-width:66ch;font-size:15px;color:var(--nebbia)}
+.doc-shot figcaption a{margin-left:6px;white-space:nowrap}
+/* nella pagina il telefono resta dentro la finestra: nella galleria sporge sotto, qui coprirebbe la didascalia */
+.doc-shot .wk__phone{top:auto;bottom:6%;width:22%}
+.doc-shot--phone{display:grid;justify-items:center;gap:18px;padding:28px 24px;border-radius:28px;background:radial-gradient(90% 80% at 0% 0%,rgba(79,70,229,.22),transparent 60%),var(--notte-2);box-shadow:inset 0 0 0 1px var(--line)}
+.doc-shot--phone img{width:min(240px,70%);height:auto}
+/* il telefono è una schermata ritagliata sul bordo: stessi angoli (17% della larghezza) e stessa ombra del telefono vero */
+.doc-shot--phone > img{border-radius:17% / 8.3%;box-shadow:0 0 0 1px rgba(99,102,241,.2),0 30px 60px -30px rgba(11,15,25,.95)}
+.doc-shot--phone figcaption{margin-top:0;text-align:center;font-size:16px;color:var(--chiaro)}
+.doc-phone{width:min(240px,70%);padding:6px;border-radius:32px;background:var(--notte);box-shadow:0 0 0 1px rgba(255,255,255,.16),0 24px 48px -20px rgba(11,15,25,.9)}
+.doc-shot--phone .doc-phone img{display:block;width:100%;border-radius:26px}
+@media (min-width:700px){
+  .doc-shot--phone{grid-template-columns:auto minmax(0,1fr);justify-items:start;align-items:center;gap:40px;padding:36px 48px}
+  .doc-shot--phone img,.doc-phone{width:240px}
+  .doc-shot--phone figcaption{text-align:left;font-size:18px}
+}
+/* tavola grafica di esempio (pagina Logo): larga su computer, a due colonne su telefono. Angoli = angoli dei riquadri (12) + margine (12) */
+.doc-shot--board img{display:block;width:100%;height:auto;border-radius:24px;outline:1px solid rgba(255,255,255,.1);outline-offset:-1px;box-shadow:0 30px 60px -30px rgba(11,15,25,.95)}
+@media (max-width:699.98px){.doc-shot--board img{max-width:440px;margin-inline:auto;border-radius:20px}}
+.doc-crumbs a{margin-inline:-4px;padding-inline:4px}
+/* 320 px: «E-commerce» più i 120 px riservati all'etichetta fanno 250 px e allargavano la scheda 14 px oltre il margine */
+@media (max-width:339.98px){.plan__name{padding-right:0}.plan--feat .plan__name{padding-right:104px}}

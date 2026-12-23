@@ -4,10 +4,58 @@
    Niente foto e niente font in piu': i disegni sono CSS e i caratteri sono gli stessi del sito (o Georgia).
    Ogni demo ha i suoi colori nelle variabili --d-*; i componenti sono gli stessi per tutte. */
 
-/* ---------- Cornice di Alez Tech: barra in alto, avviso del tour, finestra, invito finale ---------- */
-/* barra alta 60 px piu' l'eventuale spazio di sistema in alto (tacca, app a schermo intero): la pillola del tour
-   sta 8 px sotto la barra e la finestra della demo parte 12 px sotto la pillola, con qualsiasi telefono */
-.demo-page { padding-top: calc(60px + env(safe-area-inset-top, 0px)); }
+/* ---------- Base della pagina e cornice di Alez Tech (dal 23/12/2026 senza styles.css del sito vecchio) ---------- */
+/* stessi file di font del sito nuovo: nessuna richiesta a terzi */
+@font-face { font-family: "Archivo"; src: url("../assets/archivo-latin.woff2") format("woff2"); font-weight: 500 800; font-stretch: 100% 118%; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("../assets/atkinson-next-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "AR Fallback"; src: local("Arial"); font-weight: 100 900; size-adjust: 104%; }
+@font-face { font-family: "AH Fallback"; src: local("Arial"); font-weight: 100 900; size-adjust: 100.5%; }
+:root {
+  --latte: #F1F5F9; --nebbia: #94A3B8; --indaco: #4F46E5; --indaco-luce: #818CF8; --ciano: #38BDF8;
+  --notte: #0B0F19; --wa: #25D366;
+  --linea: rgba(148, 163, 184, .18); --ombra: rgba(2, 6, 23, .65);
+  --f-display: "Archivo", "AR Fallback", system-ui, sans-serif;
+  --f-body: "Atkinson Hyperlegible Next", "AH Fallback", system-ui, sans-serif;
+  --t-lead: clamp(1.125rem, 1.5vw, 1.3125rem);
+  --gutter: clamp(16px, 4.5vw, 64px);
+  --ease: cubic-bezier(.2, 0, 0, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-io: cubic-bezier(.65, 0, .35, 1);
+  --bar-h: 60px;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background-color: #0B0F19; scrollbar-gutter: stable; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background-color: #0B0F19; color: var(--latte); font-family: var(--f-body); font-size: 1.0625rem; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--ciano); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.skip { position: fixed; left: 16px; top: -80px; z-index: 200; padding: 12px 16px; border-radius: 999px; background: var(--ciano); color: var(--notte); font-weight: 700; text-decoration: none; }
+.skip:focus { top: calc(16px + env(safe-area-inset-top, 0px)); }
+/* passaggio tra le pagine per i browser senza View Transitions (classi messe dallo script in testa) */
+::view-transition { background: #0B0F19; }
+html.az-leave body { opacity: 0; transition: opacity 160ms cubic-bezier(.22, 1, .36, 1); }
+html.az-enter body { animation: az-enter 260ms cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes az-enter { from { opacity: 0; } }
+
+/* pulsanti e logo come nel sito nuovo (preview-final/style.css) */
+.i { width: 1em; height: 1em; flex: none; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; font: 700 16px/1.3 var(--f-display); text-decoration: none; text-align: center; -webkit-user-select: none; user-select: none; transition: transform .16s var(--ease), box-shadow .25s var(--ease), background-color .2s; }
+.btn:active { transform: scale(.96); }
+.btn--sm { min-height: 44px; padding: 0 16px; font-size: 15px; }
+.btn--ghost { color: var(--latte); box-shadow: inset 0 0 0 1px var(--linea); }
+.btn--ghost:hover { background: rgba(255, 255, 255, .05); }
+.btn--wa { background: var(--ciano); color: var(--notte); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 10px 28px -12px rgba(11, 15, 25, .56); }
+.btn--wa:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 0 0 2px rgba(11, 15, 25, .35), 0 14px 34px -10px rgba(11, 15, 25, .6); }
+.btn__wa { display: grid; place-items: center; flex: none; width: 28px; height: 28px; margin-left: -8px; border-radius: 50%; background: var(--notte); color: var(--wa); font-size: 16px; }
+/* il file del logo ha margini trasparenti: li nasconde il riquadro, il logo non si tocca */
+.logo-crop { --lh: 30px; display: block; overflow: hidden; height: var(--lh); width: calc(var(--lh) * 943 / 202); }
+.logo-crop img { display: block; height: calc(var(--lh) * 360 / 202); width: auto; max-width: none; margin: calc(var(--lh) * -91 / 202) 0 0 calc(var(--lh) * -29 / 202); }
+
+/* barra alta --bar-h piu' l'eventuale spazio di sistema in alto (tacca, app a schermo intero); la finestra della demo
+   parte 72 px sotto la barra: li' stanno il pulsante del tour e, mentre corre, la sua pillola */
+.demo-page { padding-top: calc(var(--bar-h) + env(safe-area-inset-top, 0px)); }
 .demo-bar {
   position: fixed;
   top: 0;
@@ -17,64 +65,85 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  min-height: calc(60px + env(safe-area-inset-top, 0px));
+  min-height: calc(var(--bar-h) + env(safe-area-inset-top, 0px));
   padding: env(safe-area-inset-top, 0px) var(--gutter) 0;
   background: rgba(11, 15, 25, .94);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(255, 255, 255, .07);
 }
-.demo-bar .logo { font-size: 1.3rem; }
+.demo-bar .logo { display: flex; align-items: center; min-height: 44px; }
 .demo-bar-note { margin: 0; color: var(--nebbia); font-size: .85rem; }
 .demo-bar-back { margin-left: auto; }
-@media (max-width: 640px) { .demo-bar-note { display: none; } }
+@media (max-width: 640px) {
+  :root { --bar-h: 80px; }
+  .demo-bar { flex-wrap: wrap; align-content: center; gap: 2px 8px; }
+  .demo-bar .logo-crop { --lh: 26px; }
+  .demo-bar-note { order: 1; flex-basis: 100%; font-size: .875rem; line-height: 1.3; }
+}
+@media (max-width: 359px) {
+  :root { --bar-h: 96px; }
+  .demo-bar .logo-crop { --lh: 22px; }
+  .demo-bar-back { padding-inline: 12px; font-size: 14px; }
+}
 
-/* il tour: una pillola sotto la barra, con la barra di avanzamento. Alta sempre 52 px, in corsa e in pausa, con il
-   testo su una riga o su due: cambiando testo non cambia misura (ed essendo fissa non tocca comunque la pagina) */
+/* il tour. Prima di partire e' un pulsante sotto la barra; mentre corre e' una pillola piena con la barra di
+   avanzamento; in pausa, a tour finito o appena si scorre diventa un tondo dentro la barra: non copre i titoli */
 .tour {
-  position: fixed;
-  top: calc(68px + env(safe-area-inset-top, 0px));
+  position: absolute;
+  top: calc(100% + 8px);
   left: 50%;
-  z-index: 59;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 10px;
-  width: max-content;
-  max-width: calc(100% - 24px);
-  height: 52px !important;
-  min-height: 52px !important;
-  max-height: 52px !important;
-  box-sizing: border-box;
-  padding: 6px 6px 6px 14px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: rgba(17, 24, 39, .96);
-  box-shadow: inset 0 0 0 1px rgba(129, 140, 248, .45), 0 14px 34px -12px rgba(2, 6, 23, .9);
   color: var(--latte);
-  font: 600 .8rem/1.25 var(--f-body);
+  font: 600 .875rem/1.25 var(--f-body);
   transform: translateX(-50%);
-  transition: opacity .3s;
 }
 .tour[hidden] { display: none; }
+.tour[data-state="waiting"], .tour[data-state="running"] {
+  justify-content: space-between;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  min-height: 52px;
+  padding: 4px 4px 4px 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #111827;
+  box-shadow: inset 0 0 0 1px rgba(129, 140, 248, .45), 0 14px 34px -12px rgba(2, 6, 23, .9);
+}
 /* pillola del tour e comandi della demo: toccarli non seleziona il testo */
 .tour, .d-btn, .d-chip, .d-tab, .d-step { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-.tour-ic { position: relative; flex: none; width: 10px; height: 12px; background: #22C55E; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-.tour[data-state="paused"] .tour-ic, .tour[data-state="done"] .tour-ic { width: 10px; height: 10px; border-radius: 2px; background: var(--indaco-luce); clip-path: none; }
-.tour[data-state="running"] .tour-ic, .tour[data-state="waiting"] .tour-ic { animation: tour-blink 1.2s ease-in-out infinite; }
+.tour-ic { position: relative; flex: none; width: 10px; height: 12px; background: #22C55E; clip-path: polygon(0 0, 100% 50%, 0 100%); animation: tour-blink 1.2s ease-in-out infinite; }
 @keyframes tour-blink { 50% { opacity: .35; } }
 .tour-text { min-width: 0; }
 .tour-btn {
   flex: none;
-  min-height: 32px;
-  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 16px;
   border: 0;
   border-radius: 999px;
   background: var(--indaco);
   color: #FFFFFF;
-  font: 700 .78rem/1 var(--f-body);
+  font: 700 .875rem/1 var(--f-display);
+  white-space: nowrap;
   cursor: pointer;
+  transition: transform .16s var(--ease);
 }
+.tour-btn:active { transform: scale(.96); }
+.tour[data-state="idle"] .tour-btn::before, .tour.is-compact .tour-btn::before { content: ""; width: 10px; height: 12px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.tour[data-state="idle"] .tour-ic, .tour[data-state="idle"] .tour-text, .tour[data-state="idle"] .tour-bar, .tour.is-compact .tour-ic, .tour.is-compact .tour-bar { display: none; }
+.tour.is-compact { position: static; margin-left: auto; transform: none; }
+.tour.is-compact + .demo-bar-back { margin-left: 0; }
+/* nel tondo il testo resta per i lettori di schermo */
+.tour.is-compact .tour-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tour.is-compact .tour-btn { width: 44px; padding: 0; gap: 0; font-size: 0; }
+.tour.is-compact .tour-btn::before { margin-left: 2px; }
 .tour-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255, 255, 255, .08); }
 .tour-bar i { position: absolute; inset: 0; background: linear-gradient(90deg, var(--indaco-luce), var(--ciano)); transform: scaleX(0); transform-origin: left; }
 
@@ -101,17 +170,39 @@
   border-radius: 999px;
   background: #0B0F19;
   color: var(--nebbia);
-  font-size: .75rem;
+  font-size: .875rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .d-url b { color: var(--latte); font-weight: 600; }
+/* a 320 px i tre pallini lasciano il posto al testo, che a 14 px non ci starebbe */
+@media (max-width: 359px) { .d-urlbar { padding-inline: 4px; } .d-urlbar .dots { display: none; } .d-url { padding-inline: 8px; } }
 
 .demo-cta { display: grid; justify-items: start; gap: 16px; width: min(100% - 2 * var(--gutter), 1240px); margin-inline: auto; }
-.demo-cta h2 { margin: 0; font-family: var(--f-display); font-size: clamp(1.9rem, 4.4vw, 3rem); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+.demo-cta h2 { margin: 0; font-family: var(--f-display); font-size: clamp(1.75rem, 4.4vw, 3rem); font-weight: 800; font-stretch: 118%; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
 .demo-cta p { margin: 0; max-width: 40rem; color: var(--nebbia); font-size: var(--t-lead); }
 .demo-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-@media (max-width: 640px) { .demo-cta .btn--cta { width: 100%; white-space: normal; } }
+@media (max-width: 640px) { .demo-cta .btn--wa { width: 100%; } }
+
+/* piè di pagina di Alez Tech, con la firma come nelle altre pagine */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding: 26px max(var(--gutter), calc((100% - 1440px) / 2)) calc(26px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--linea);
+  color: var(--nebbia);
+  font-size: .9rem;
+}
+.site-footer p { margin: 0; }
+.footer-main a { display: inline-flex; align-items: center; min-height: 44px; color: var(--nebbia); text-decoration: none; }
+.footer-main a:hover { color: var(--latte); }
+.footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+.footer-links a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; text-underline-offset: 4px; }
+.sign { display: inline-flex; flex-basis: 100%; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none; transition: color .2s; }
+.sign:hover { color: var(--ciano); }
+.sign .logo-crop { --lh: 22px; }
 
 /* ---------- La demo: base comune ---------- */
 .demo {
@@ -136,12 +227,12 @@
 @media (min-width: 1000px) { .d-wrap { padding-inline: 40px; } .d-sec, .d-sec + .d-sec { padding-top: 96px; padding-bottom: 96px; } }
 .d-sec + .d-sec { border-top: 1px solid var(--d-line); }
 .d-head { display: grid; gap: 10px; max-width: 42rem; margin-bottom: clamp(24px, 4vw, 40px); }
-.d-kicker { color: var(--d-accent-text, var(--d-accent)); font-size: .85rem; font-weight: 700; letter-spacing: .02em; }
+.d-kicker { color: var(--d-accent-text, var(--d-accent)); font-size: .875rem; font-weight: 700; letter-spacing: .02em; }
 .d-hero-copy .d-kicker { color: var(--d-muted); font-weight: 500; letter-spacing: 0; }
 .d-h1 { font-family: var(--d-head); font-size: clamp(2.3rem, 6.4vw, 4.4rem); line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
 .d-h2 { font-family: var(--d-head); font-size: clamp(1.8rem, 4.4vw, 2.8rem); line-height: 1.05; letter-spacing: -.015em; text-wrap: balance; }
 .d-lead { color: var(--d-muted); font-size: clamp(1.02rem, 1.6vw, 1.15rem); }
-.d-note { color: var(--d-muted); font-size: .85rem; }
+.d-note { color: var(--d-muted); font-size: .875rem; }
 
 /* barra di navigazione del sito finto */
 .d-nav { display: flex; align-items: center; gap: clamp(14px, 3vw, 32px); padding: 16px 18px; }
@@ -268,7 +359,7 @@
   line-height: 1.4;
 }
 .d-msg::after { content: "21:04 \2713\2713"; position: absolute; right: 10px; bottom: 3px; color: #53BDEB; font-size: .68rem; letter-spacing: -.05em; }
-.d-msg-to { color: var(--d-muted); font-size: .8rem; font-weight: 700; }
+.d-msg-to { color: var(--d-muted); font-size: .875rem; font-weight: 700; }
 
 /* carrello */
 .d-cart-lines { display: grid; gap: 12px; }
@@ -276,6 +367,7 @@
 .d-cart-line .d-stepper { padding: 2px; }
 .d-cart-line .d-step { width: 32px; height: 32px; font-size: 1.1rem; }
 .d-cart-line output { min-width: 1.8em; }
+.d-cart-line small { font-size: .875rem; }
 .d-cart-empty { color: var(--d-muted); }
 .d-ship { display: grid; gap: 6px; font-size: .88rem; }
 .d-ship-bar { height: 6px; overflow: hidden; border-radius: 999px; background: var(--d-soft); }
@@ -292,8 +384,8 @@
 .d-review { display: grid; gap: 10px; align-content: start; padding: 20px; border-radius: var(--d-radius); box-shadow: inset 0 0 0 1px var(--d-line); }
 .d-stars { color: var(--d-star, #F5A524); letter-spacing: 2px; }
 .d-review p { font-size: .97rem; }
-.d-review cite { color: var(--d-muted); font-size: .85rem; font-style: normal; font-weight: 700; }
-.d-sample { display: inline-block; margin-top: 18px; padding: 6px 12px; border-radius: 999px; background: var(--d-soft); color: var(--d-muted); font-size: .8rem; }
+.d-review cite { color: var(--d-muted); font-size: .875rem; font-style: normal; font-weight: 700; }
+.d-sample { display: inline-block; margin-top: 18px; padding: 6px 12px; border-radius: 999px; background: var(--d-soft); color: var(--d-muted); font-size: .875rem; }
 @media (max-width: 860px) { .d-strengths, .d-reviews { grid-template-columns: minmax(0, 1fr); } }
 .d-faq { display: grid; gap: 10px; }
 .d-faq details { padding: 16px 18px; border-radius: var(--d-radius); background: var(--d-card); }
@@ -328,7 +420,7 @@
   border-radius: 999px;
   background: var(--d-accent);
   color: var(--d-on-accent);
-  font-size: .78rem;
+  font-size: .875rem;
   white-space: nowrap;
   box-shadow: 0 8px 18px -8px rgba(0, 0, 0, .5);
 }
@@ -392,6 +484,7 @@
   --d-accent: #C2412D;
   --d-accent-text: #A8361F;
   --d-on-accent: #FFF8EE;
+  --d-star: #A8361F;
   --d-head: Georgia, "Times New Roman", serif;
   --d-map-land: #EFE4D2;
   --d-map-water: #2A6F96;
@@ -446,7 +539,7 @@
 .d-brace .d-logo, .d-brace .d-h1, .d-brace .d-h2 { font-weight: 800; letter-spacing: -.02em; }
 .d-brace .d-summary { box-shadow: inset 0 0 0 1px var(--d-line); }
 .d-cart-btn { position: relative; }
-.d-cart-btn em { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #FFF4EA; color: #D7261E; font-style: normal; font-size: .8rem; }
+.d-cart-btn em { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #FFF4EA; color: #D7261E; font-style: normal; font-size: .875rem; }
 .brace-art { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(160deg, #4A0C0A, #260807); }
 .jar { position: relative; width: 38%; aspect-ratio: 7 / 8.4; border-radius: 10% 10% 16% 16%; background: linear-gradient(90deg, #8E120D, #D7261E 45%, #A1170F); }
 .jar::before { content: ""; position: absolute; left: -6%; right: -6%; top: -12%; height: 15%; border-radius: 6px; background: #2A1A17; }
@@ -454,8 +547,8 @@
 .brace-art .jar { width: 46%; animation: jar 5s var(--ease-io) infinite alternate; }
 .brace-art .jar span { font-size: clamp(.9rem, 2.4vw, 1.4rem); }
 @keyframes jar { to { transform: rotate(-6deg) translateY(-4%); } }
-.d-card .jar { width: 64px; margin: 14px auto 4px; }
-.d-card .jar span { font-size: .55rem; }
+.d-card .jar { width: 80px; margin: 14px auto 4px; }
+.d-card .jar span { left: 7%; right: 7%; font-size: .6875rem; }
 .jar--hot { background: linear-gradient(90deg, #5E0805, #A3120A 45%, #6E0A06); }
 .jar--log { width: 92px !important; aspect-ratio: 2.4 / 1 !important; border-radius: 40px !important; background: linear-gradient(180deg, #A3120A, #6E0A06) !important; }
 .jar--log::before { display: none; }
@@ -489,6 +582,8 @@
 .d-dent .d-logo { color: #0B7A64; }
 .d-dent .d-foot .d-logo { color: #6FD8C0; }
 .d-dent .d-h1, .d-dent .d-h2 { font-weight: 800; }
+/* Archivo e' piu' largo del font di prima: corpo un filo minore, il titolo resta su tre righe */
+.d-dent .d-h1 { font-size: clamp(2.3rem, 5.4vw, 3.9rem); }
 .d-dent .d-foot { color: #F6FAF9; }
 .d-dent .d-foot p { color: rgba(246, 250, 249, .72); }
 .dent-cal { display: grid; gap: 14px; padding: 22px; border-radius: 22px; background: #FFFFFF; box-shadow: 0 30px 60px -30px rgba(15, 42, 58, .35); }
@@ -498,12 +593,12 @@
 .dent-days i.on { background: #0B7A64; animation: pick 3s var(--ease-io) infinite; }
 @keyframes pick { 50% { transform: scale(1.18); border-radius: 50%; } }
 .dent-slots { display: flex; flex-wrap: wrap; gap: 6px; }
-.dent-slots span { padding: 6px 12px; border-radius: 999px; background: #E3F1EE; font-size: .85rem; font-weight: 600; }
+.dent-slots span { padding: 6px 12px; border-radius: 999px; background: #E3F1EE; font-size: .875rem; font-weight: 600; }
 .dent-slots .on { background: #0F2A3A; color: #FFFFFF; }
 .d-steps-mini { display: grid; gap: 10px; margin-top: 16px; counter-reset: passo; }
 .d-steps-mini li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start; counter-increment: passo; }
-.d-steps-mini li::before { content: counter(passo); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--d-soft); color: var(--d-accent-text); font-weight: 800; font-size: .85rem; }
-.d-meta { display: inline-block; margin-top: 16px; padding: 6px 12px; border-radius: 999px; background: var(--d-soft); font-size: .85rem; font-weight: 700; }
+.d-steps-mini li::before { content: counter(passo); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--d-soft); color: var(--d-accent-text); font-weight: 800; font-size: .875rem; }
+.d-meta { display: inline-block; margin-top: 16px; padding: 6px 12px; border-radius: 999px; background: var(--d-soft); font-size: .875rem; font-weight: 700; }
 .d-panel-text { display: grid; gap: 4px; max-width: 46rem; }
 
 /* =====================================================================

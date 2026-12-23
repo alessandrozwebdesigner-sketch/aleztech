@@ -51,7 +51,8 @@
     });
   }
 
-  /* ---------- Header e barra WhatsApp chiari sopra la banda latte, con sfumatura sul bordo ----------
+  /* ---------- Header e barra WhatsApp chiari sopra la banda latte ----------
+     Cambio netto quando la metà della barra passa il bordo (prima una sfumatura seguiva il bordo e a metà il logo non si leggeva).
      Posizione della banda letta solo al caricamento, al resize e al refresh di ScrollTrigger:
      durante lo scroll si confronta scrollY, senza getBoundingClientRect (che forzava il layout a ogni fotogramma) */
   const latte = $('.latte');
@@ -73,16 +74,6 @@
     const mid = scrollY + b.top + b.h / 2; // linea a metà della barra
     const light = band.top <= mid && band.bottom >= mid;
     if (light !== b.el.classList.contains('is-light')) b.el.classList.toggle('is-light', light);
-    // bordo della banda dentro la barra (14 px di margine per la sfumatura): il colore lo segue
-    const bt = band.top - scrollY - b.top;
-    const bb = band.bottom - scrollY - b.top;
-    const inside = (e) => e > -14 && e < b.h + 14;
-    const edge = inside(bt) ? ['in', bt] : inside(bb) ? ['out', bb] : null;
-    if (!!edge !== b.el.classList.contains('is-edge')) b.el.classList.toggle('is-edge', !!edge);
-    if (edge) {
-      b.el.dataset.edge = edge[0];
-      b.el.style.setProperty('--edge', `${edge[1].toFixed(1)}px`);
-    }
   };
   const checkHeader = () => {
     ticking = false;
@@ -95,21 +86,37 @@
   addEventListener('load', remeasure);
   remeasure();
 
-  /* ---------- Lavori: contatore «01 / 06» e barra ---------- */
+  /* ---------- Lavori: contatore «Clienti 01 / 03», poi «Demo 01 / 04», e barra ---------- */
   const vp = $('.work__vp');
   const cards = $$('.wk');
   const now = $('.progress__now');
   const fill = $('.progress__fill');
+  const kind = $('.progress__k');
+  const tot = $('.progress__tot');
+  const nReal = cards.filter((c) => $('.tag--real', c)).length; // i siti dei clienti vengono prima delle demo
   const setProgress = (p) => {
     const n = cards.length;
     if (!n || !now || !fill) return;
-    now.textContent = String(Math.min(n, Math.round(p * (n - 1)) + 1)).padStart(2, '0');
+    const i = Math.min(n - 1, Math.round(p * (n - 1)));
+    const real = i < nReal;
+    now.textContent = String(real ? i + 1 : i - nReal + 1).padStart(2, '0');
+    if (kind && tot) {
+      kind.textContent = real ? 'Clienti' : 'Demo';
+      tot.textContent = String(real ? nReal : n - nReal).padStart(2, '0');
+    }
     fill.style.transform = `scaleX(${1 / n + p * (1 - 1 / n)})`;
   };
-  // immagini dei lavori: si caricano tutte appena la pagina è pronta, senza aspettare che la sezione arrivi (prima comparivano vuote)
-  addEventListener('load', () => (window.requestIdleCallback || setTimeout)(() => {
-    $$('.work__track img').forEach((img) => { img.loading = 'eager'; });
-  }));
+  // immagini dei lavori: partono quando la sezione è a circa 1600 px, non più per tutti al caricamento (erano 534 KB su 728).
+  // Tutte insieme e non una per volta: le card fuori schermo sono traslate, il lazy nativo le caricherebbe all'ultimo con un lampo bianco
+  const workBox = $('.work-pin') || $('.work');
+  if (workBox && 'IntersectionObserver' in window) {
+    const wio = new IntersectionObserver((entries) => {
+      if (!entries.some((en) => en.isIntersecting)) return;
+      wio.disconnect();
+      $$('.work__track img').forEach((img) => { img.loading = 'eager'; if (img.decode) img.decode().catch(() => {}); });
+    }, { rootMargin: '1600px 0px' });
+    wio.observe(workBox);
+  }
   if (vp) {
     vp.addEventListener('scroll', () => {
       const max = vp.scrollWidth - vp.clientWidth;
@@ -162,6 +169,7 @@
     } else {
       let k = 0;
       let timer = 0;
+      let left = items.length * 2 - 1; // due giri, poi resta su «la tua attività»: un'animazione che parte da sola deve anche fermarsi (WCAG 2.2.2)
       const step = () => {
         const prev = items[k];
         k = (k + 1) % items.length;
@@ -170,8 +178,9 @@
         items[k].classList.remove('is-out');
         items[k].classList.add('is-on');
         setTimeout(() => prev.classList.remove('is-out'), 600);
+        if (--left <= 0) clearInterval(timer);
       };
-      const run = (on) => { clearInterval(timer); if (on) timer = setInterval(step, 2200); };
+      const run = (on) => { clearInterval(timer); if (on && left > 0) timer = setInterval(step, 2200); };
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(([en]) => run(en.isIntersecting && !document.hidden)).observe(forW);
         document.addEventListener('visibilitychange', () => run(!document.hidden && forW.getBoundingClientRect().bottom > 0));
@@ -232,10 +241,14 @@
     }
   });
 
-  /* Animazioni degli schermi in loop continuo: girano solo quando sono in vista */
+  /* Animazioni degli schermi: tre giri solo quando sono in vista, poi si fermano su un fotogramma pieno
+     (prima giravano senza fine: WCAG 2.2.2 chiede che ciò che parte da solo si fermi) */
+  const LOOPS = 2; // ripetizioni dopo il primo giro
+  const rest = (at) => function () { if (at) this.pause(at); this.data = 'fine'; };
+  const go = (tl) => { if (tl.data !== 'fine') tl.play(); };
   const whenVisible = (el, tl) => ST.create({
     trigger: el, start: 'top bottom', end: 'bottom top',
-    onToggle: (self) => (self.isActive ? tl.play() : tl.pause())
+    onToggle: (self) => (self.isActive ? go(tl) : tl.pause())
   });
 
   // 01 · ricerca: la query si scrive, arrivano i risultati, tocco sul primo, si ricomincia
@@ -246,11 +259,12 @@
     const hit = $('.g-res--hit', scr);
     const tap = $('.tap', scr);
     const typed = { n: full.length };
-    return gsap.timeline({ paused: true, repeat: -1, repeatDelay: 0.6 })
+    return gsap.timeline({ paused: true, repeat: LOOPS, repeatDelay: 0.6, onComplete: rest('pieno') })
       .set(res, { autoAlpha: 0, y: 14 })
       .set(tap, { autoAlpha: 0, scale: 0.4 })
       .fromTo(typed, { n: 0 }, { n: full.length, duration: 1.2, ease: 'none', onUpdate: () => { q.textContent = full.slice(0, Math.round(typed.n)) || ' '; } })
       .to(res, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.12, ease: 'power3.out' }, '+=0.25')
+      .addLabel('pieno')
       .to(tap, { scale: 1.4, autoAlpha: 1, duration: 0.35, ease: 'power2.out' }, '+=0.5')
       .to(hit, { scale: 0.97, duration: 0.14, yoyo: true, repeat: 1, ease: 'power1.inOut' }, '<')
       .to(tap, { autoAlpha: 0, duration: 0.35 })
@@ -261,7 +275,7 @@
     const track = $('.site__track', scr);
     const view = $('.site', scr);
     const dist = () => -Math.max(0, track.offsetHeight - view.offsetHeight);
-    return gsap.timeline({ paused: true, repeat: -1, repeatDelay: 0.5, onRepeat() { this.invalidate(); } })
+    return gsap.timeline({ paused: true, repeat: LOOPS, repeatDelay: 0.5, onRepeat() { this.invalidate(); }, onComplete: rest() })
       .set(track, { y: 0 })
       .to(track, { y: dist, duration: 4.6, ease: 'power1.inOut' }, 0.6)
       .to(track, { y: 0, duration: 1.4, ease: 'power2.inOut' }, '+=1.1');
@@ -272,19 +286,21 @@
     const bubs = $$('.bub:not(.typing)', scr);
     const typing = $('.typing', scr);
     const dots = $$('i', typing);
-    return gsap.timeline({ paused: true, repeat: -1, repeatDelay: 0.4 })
-      .set(bubs, { autoAlpha: 0, y: 12 })
+    // il primo messaggio resta sempre in vista: la chat non parte mai vuota
+    const later = bubs.slice(1);
+    return gsap.timeline({ paused: true, repeat: LOOPS, repeatDelay: 0.4, onComplete: rest('pieno') })
+      .set(later, { autoAlpha: 0, y: 12 })
       .set(typing, { display: 'none' })
       .fromTo(notif, { autoAlpha: 0, yPercent: -140 }, { autoAlpha: 1, yPercent: 0, duration: 0.7, ease: 'back.out(1.6)' }, 0.3)
       .to(notif, { autoAlpha: 0, yPercent: -40, duration: 0.35, ease: 'power2.in' }, '+=1.1')
-      .to(bubs[0], { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power3.out' }, '-=0.05')
-      .to(bubs[1], { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power3.out' }, '+=0.7')
+      .to(bubs[1], { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power3.out' }, '+=0.4')
       .set(typing, { display: 'flex' }, '+=0.5')
       .fromTo(typing, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.3 })
       .fromTo(dots, { y: 0 }, { y: -3, duration: 0.28, stagger: 0.12, yoyo: true, repeat: 3, ease: 'sine.inOut' }, '<')
       .set(typing, { display: 'none' })
       .to(bubs[2], { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power3.out' })
-      .to(bubs, { autoAlpha: 0, duration: 0.4, ease: 'power2.in' }, '+=2.2');
+      .addLabel('pieno')
+      .to(later, { autoAlpha: 0, duration: 0.4, ease: 'power2.in' }, '+=2.2');
   };
   const loopFor = (scr) => (scr.classList.contains('scr--search') ? searchLoop(scr)
     : scr.classList.contains('scr--site') ? siteLoop(scr) : waLoop(scr));
@@ -294,7 +310,7 @@
   if (heroShot) {
     const img = $('img', heroShot);
     const notif = $('.tile--phone .notif');
-    const heroTl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 0.3, onRepeat() { this.invalidate(); } })
+    const heroTl = gsap.timeline({ paused: true, repeat: LOOPS, repeatDelay: 0.3, onRepeat() { this.invalidate(); }, onComplete: rest() })
       .set(img, { y: 0 })
       .fromTo(notif, { autoAlpha: 0, yPercent: -150 }, { autoAlpha: 1, yPercent: 0, duration: 0.7, ease: 'back.out(1.6)' }, 1)
       .to(notif, { autoAlpha: 0, yPercent: -60, duration: 0.4, ease: 'power2.in' }, '+=2.4')
@@ -346,6 +362,7 @@
         .to(from, { autoAlpha: 0, y: -24 * dir, duration: 0.35, ease: 'power2.in' }, 0)
         .fromTo(to, { autoAlpha: 0, y: 24 * dir }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 0.2);
       cur = i;
+      loops[i].data = null; // capitolo nuovo: i suoi tre giri ripartono
       loops[i].restart();
       if (!on) loops[i].pause();
     };
@@ -357,7 +374,7 @@
     // il telefono gira solo quando la sezione è in vista
     ST.create({
       trigger: '.story', start: 'top 70%', end: 'bottom top',
-      onToggle: (self) => { on = self.isActive; if (on) loops[cur].play(); else loops[cur].pause(); }
+      onToggle: (self) => { on = self.isActive; if (on) go(loops[cur]); else loops[cur].pause(); }
     });
     // il capitolo diventa attivo quando il suo testo arriva in vista (centro del testo al 72% dello schermo)
     chapters.forEach((ch, i) => {
@@ -421,14 +438,10 @@
     html.classList.add('is-hscroll');
     const track = $('.work__track');
     const box = $('.work-pin');
-    // le card fuori schermo sono traslate: il lazy nativo le caricherebbe solo all'ultimo, con un lampo bianco
-    ST.create({
-      trigger: box, start: 'top bottom+=1600', once: true,
-      onEnter: () => $$('img', track).forEach((img) => { img.loading = 'eager'; if (img.decode) img.decode().catch(() => {}); })
-    });
     const dist = () => Math.max(0, track.scrollWidth - document.documentElement.clientWidth);
-    // altezza del contenitore = schermo + 1,3 volte la corsa orizzontale: le card scorrono più piano della rotella (prima, con il tetto a 2 schermi, saltavano i primi lavori)
-    const setSpan = () => box.style.setProperty('--hd', Math.max(1, Math.round(dist() * 1.3)) + 'px');
+    // altezza del contenitore = schermo + la corsa orizzontale: le card si spostano di quanto gira la rotella.
+    // Con 1,3 la galleria teneva ferma la pagina per più di 5 schermate; con il tetto a 2 schermi saltavano i primi lavori
+    const setSpan = () => box.style.setProperty('--hd', Math.max(1, Math.round(dist())) + 'px');
     setSpan();
     ST.addEventListener('refreshInit', setSpan);
     setProgress(0);
