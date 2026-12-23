@@ -33,12 +33,12 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
 <link rel="preload" as="image" href="assets/m-studio-cuspide.webp" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=20261223b">
+<link rel="stylesheet" href="style.css?v=20261223c">
 <script>document.documentElement.classList.add('js')</script>
-<script src="vendor/gsap.min.js?v=20261223b" defer></script>
-<script src="vendor/ScrollTrigger.min.js?v=20261223b" defer></script>
-<script src="vendor/lenis.min.js?v=20261223b" defer></script>
-<script src="main.js?v=20261223b" defer></script>
+<script src="vendor/gsap.min.js?v=20261223c" defer></script>
+<script src="vendor/ScrollTrigger.min.js?v=20261223c" defer></script>
+<script src="vendor/lenis.min.js?v=20261223c" defer></script>
+<script src="main.js?v=20261223c" defer></script>
 
 <script type="application/ld+json">
 {
@@ -116,6 +116,14 @@
 }
 </script>
 <!-- PREZZI:jsonld -->
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "OfferCatalog", "@id": "https://aleztech.it/#listino", "name": "Siti web Alez Tech, prezzi di partenza",
+  "itemListElement": [
+    {"@type": "Offer", "name": "Landing page", "price": "290", "priceCurrency": "EUR", "url": "https://aleztech.it/landing-page/", "seller": {"@id": "https://aleztech.it/#attivita"}},
+    {"@type": "Offer", "name": "Sito vetrina", "price": "490", "priceCurrency": "EUR", "url": "https://aleztech.it/sito-vetrina/", "seller": {"@id": "https://aleztech.it/#attivita"}},
+    {"@type": "Offer", "name": "E-commerce", "price": "790", "priceCurrency": "EUR", "url": "https://aleztech.it/e-commerce/", "seller": {"@id": "https://aleztech.it/#attivita"}}
+  ]}
+</script>
 <!-- /PREZZI:jsonld -->
 </head>
 <body>
@@ -228,7 +236,7 @@
             <div class="notif" aria-hidden="true">
               <span class="notif__ico"><svg class="i"><use href="#i-wa"/></svg></span>
               <div>
-                <p class="notif__app">WhatsApp · ora</p>
+                <p class="notif__app">Esempio · WhatsApp</p>
                 <p class="notif__t">Nuova richiesta di appuntamento</p>
                 <p class="notif__m">Marco: Buongiorno, avete posto giovedì?</p>
               </div>
@@ -282,6 +290,7 @@
       <header class="sec-head" data-reveal>
         <p class="kicker">Dalla ricerca al messaggio</p>
         <h2 id="story-title" class="h2">Io lavoro su quei secondi<span class="pt">.</span></h2>
+        <p class="sec-head__aside">È un esempio: Dodici Braccia e Studio Cuspide sono due demo, non clienti.</p>
       </header>
 
       <div class="story__grid">
@@ -303,7 +312,7 @@
                   <div class="g-res g-res--hit">
                     <span class="g-fav">DB</span>
                     <div>
-                      <p class="g-site">Dodici Braccia<small>dodicibraccia.it</small></p>
+                      <p class="g-site">Dodici Braccia<small>demo · aleztech.it</small></p>
                       <p class="g-title">Osteria di mare · Prenota un tavolo</p>
                       <p class="g-snip">Il pescato del giorno, menu aggiornato ogni mattina.</p>
                     </div>
@@ -312,7 +321,7 @@
                   <div class="g-res">
                     <span class="g-fav g-fav--alt">SC</span>
                     <div>
-                      <p class="g-site">Studio Cuspide<small>studiocuspide.it</small></p>
+                      <p class="g-site">Studio Cuspide<small>demo · aleztech.it</small></p>
                       <p class="g-title">Studio dentistico · Prima visita</p>
                       <p class="g-snip">Trattamenti spiegati in modo chiaro.</p>
                     </div>
@@ -333,7 +342,7 @@
               <div class="phone__screen">
                 <span class="phone__island"></span>
                 <div class="scr scr--site">
-                  <div class="url"><svg class="i"><use href="#i-lock"/></svg><span>dodicibraccia.it</span></div>
+                  <div class="url"><svg class="i"><use href="#i-lock"/></svg><span>demo · aleztech.it</span></div>
                   <div class="site">
                     <div class="site__track"><img src="assets/m-dodici-braccia.webp" width="390" height="1800" alt="" loading="lazy" decoding="async"></div>
                   </div>
@@ -607,14 +616,15 @@
   <section class="pricing sec" id="prezzi" aria-labelledby="price-title">
     <div class="wrap">
       <header class="sec-head" data-reveal>
-          <p class="kicker">Preventivo gratis in 24 ore</p>
+          <p class="kicker">Prezzi chiari</p>
           <h2 id="price-title" class="h2">Quanto costa</h2>
-          <p class="sec-head__aside">Ogni attività è diversa: mi racconti cosa ti serve e ti scrivo il prezzo prima di iniziare. Dominio e hosting sono a parte e te li dico subito.</p>
+          <p class="sec-head__aside">Il totale dipende dai servizi che aggiungi: te lo scrivo prima di iniziare, e se poi aggiungi qualcosa ti scrivo il nuovo totale prima di farlo. Dominio e hosting sono a parte e te li dico subito.</p>
       </header>
-      <div class="plans plans--noprice">
+      <div class="plans">
         <article class="plan">
           <h3 class="plan__name">Landing page</h3>
           <p class="plan__for">Per chi ha un'offerta, un corso o un evento da riempire.</p>
+          <p class="plan__price"><span class="plan__from">da</span><span class="num">290</span><span class="cur">€</span></p>
           <p class="plan__time"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>Pronta in pochi giorni</p>
           <ul class="plan__inc" role="list">
             <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Testi e struttura pensati per chi arriva da Instagram o da Google</li>
@@ -627,6 +637,7 @@
           <p class="plan__badge">Consigliato</p>
           <h3 class="plan__name">Sito vetrina</h3>
           <p class="plan__for">Per chi vuole presentare tutta l'attività.</p>
+          <p class="plan__price"><span class="plan__from">da</span><span class="num">490</span><span class="cur">€</span></p>
           <p class="plan__time"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>Online in circa una settimana</p>
           <ul class="plan__inc" role="list">
             <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Pagine come chi siamo, servizi, galleria e contatti</li>
@@ -639,6 +650,7 @@
         <article class="plan">
           <h3 class="plan__name">E-commerce</h3>
           <p class="plan__for">Per chi vuole vendere online.</p>
+          <p class="plan__price"><span class="plan__from">da</span><span class="num">790</span><span class="cur">€</span></p>
           <p class="plan__time"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>Tempi scritti nel preventivo</p>
           <ul class="plan__inc" role="list">
             <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Catalogo con foto, prezzi e varianti</li>
@@ -670,13 +682,13 @@
         <li class="xcard">
           <span class="xcard__ico"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></span>
           <h3>Scheda Google e SEO locale</h3>
-          <p>Sistemo la tua scheda Google con foto, orari e risposte alle recensioni, e curo la SEO sulle ricerche della tua zona. Chi cerca quello che fai ti trova su Maps e su Google.</p>
+          <p>Sistemo la tua scheda Google con foto, orari e risposte alle recensioni, e curo la SEO sulle ricerche della tua zona. Così chi cerca quello che fai ha più possibilità di trovarti su Maps e su Google.</p>
           <a class="xcard__link" href="scheda-google-business/">Come funziona<span class="sr"> la scheda Google e la SEO locale</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </li>
         <li class="xcard">
           <span class="xcard__ico"><svg class="i" aria-hidden="true"><use href="#i-flow"/></svg></span>
           <h3>Automazioni WhatsApp</h3>
-          <p>Risposte quando sei occupato, conferme e promemoria degli appuntamenti, richieste già complete di giorno e ora. Meno tempo al telefono, nessun cliente dimenticato.</p>
+          <p>Messaggio automatico quando sei occupato o chiuso, risposte rapide alle domande di tutti i giorni, richieste che arrivano già con giorno e ora. La conferma la dai tu, con un tocco. Meno tempo al telefono.</p>
           <a class="xcard__link" href="automazioni-whatsapp/">Come funziona<span class="sr"> le automazioni WhatsApp</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </li>
         <li class="xcard">
